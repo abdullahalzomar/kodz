@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:Alexandria;font-weight:400;src:url(assets/fonts/Alexandria-400.ttf)}
+@font-face{font-family:Alexandria;font-weight:500;src:url(assets/fonts/Alexandria-500.ttf)}
+@font-face{font-family:Alexandria;font-weight:700;src:url(assets/fonts/Alexandria-700.ttf)}
+@font-face{font-family:Alexandria;font-weight:800;src:url(assets/fonts/Alexandria-800.ttf)}
+/* ألوان الفيلم */
+:root{--g:#080708;--k:#F1EFEC;--m:#A9A5A1;--a:#E10600;--logo:#D8B26A}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--g)}
+#root{position:relative;width:100%;height:100%;overflow:hidden;background:var(--g);color:var(--k);font-family:Alexandria}
+.scene{position:absolute;inset:0;display:grid;align-content:start;padding:290px 192px 0 96px;direction:rtl}
+h1{font-weight:800;font-size:12vmin;line-height:1.5;text-wrap:balance}
+/* الكلمة تطلع من خلف قناع. الحركة بالكلمة وليس بالحرف حتى تبقى الحروف العربية متصلة */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-left:.24em;margin-bottom:-.06em}
+.w>span{display:inline-block;line-height:1.5;padding-bottom:.06em}
+#rule{height:.9vmin;background:var(--a);margin:2.4vmin 0;transform-origin:100% 50%}
+#sub{font-weight:500;font-size:4.8vmin;line-height:1.7;color:var(--m)}
+#end{justify-items:center;align-content:center;padding:0}
+#logo{width:62vmin;fill:none;stroke:var(--logo);stroke-width:8;stroke-linejoin:miter;direction:ltr}
+#logo path{stroke-dasharray:1}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+  <section id="open" class="scene clip" data-start="0" data-duration="3.6" data-track-index="0">
+    <h1><span class="w" data-layout-allow-overflow><span data-layout-allow-overflow>اكتب</span></span><span class="w" data-layout-allow-overflow><span data-layout-allow-overflow>عنوان</span></span><span class="w" data-layout-allow-overflow><span data-layout-allow-overflow>الفيلم</span></span><span class="w" data-layout-allow-overflow><span data-layout-allow-overflow>هنا</span></span></h1>
+    <div id="rule"></div>
+    <p id="sub">وسطر واحد يشرح الفكرة</p>
+  </section>
+  <section id="end" class="scene clip" data-start="3.6" data-duration="2.4" data-track-index="0">
+    <svg id="logo" viewBox="0 0 206 56"><path pathLength="1" d="M6 52V4"/><path pathLength="1" d="M38 5L10 28L39 51"/><path pathLength="1" d="M72 8A20 20 0 1 1 71.9 8H73"/><path pathLength="1" d="M108 48V8H122A20 20 0 0 1 122 48H104"/><path pathLength="1" d="M160 8H196L164 48H202"/></svg>
+  </section>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('.w>span', { yPercent: 110 }, { yPercent: 0, duration: .8, stagger: .11, ease: 'expo.out' }, 0)
+  .fromTo('#rule', { scaleX: .16 }, { scaleX: 1, duration: .9, ease: 'expo.inOut' }, .5)
+  .fromTo('#sub', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .6, ease: 'power3.out' }, 1.2)
+  .to('.w>span', { yPercent: -110, duration: .45, stagger: .04, ease: 'expo.in' }, 2.95)
+  .to('#sub', { opacity: 0, duration: .25 }, 3)
+  .set('#rule', { transformOrigin: '0% 50%' }, 2.9)
+  .to('#rule', { scaleX: 0, duration: .5, ease: 'expo.in' }, 3)
+  .fromTo('#logo path', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .9, stagger: .14, ease: 'power3.inOut' }, 3.65);
+window.__timelines = window.__timelines || {};
+window.__timelines.main = tl;
+</script>
+</body>
+</html>
