@@ -1,5 +1,5 @@
 """Blender shots for the 3D part. Run: .venv/bin/python shots.py <shot> <out dir> [frames like 0,40 or all] [width]"""
-import bpy, bmesh, sys, math, random, os
+import bpy, bmesh, sys, math, random, os, time
 from mathutils import Vector, Matrix, Euler
 shot, out = sys.argv[1], sys.argv[2]
 LEN = dict(tube=120, build=180, drops=40, brake=40, engine=40)[shot]
@@ -306,8 +306,8 @@ else:                       # four pistons, firing on the beat
     dof(.72, 3.5); cam.data.lens = 34
 
 r = sc.render; r.engine = 'CYCLES'; c = sc.cycles
-c.samples = 28; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'
-c.max_bounces = 7 if shot == 'drops' else 4; c.glossy_bounces = 4; c.diffuse_bounces = 1; c.transmission_bounces = 6; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4
+c.samples = dict(tube=12, build=20, drops=16, brake=20, engine=20)[shot]; c.use_adaptive_sampling = True; c.adaptive_threshold = .08; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'
+c.max_bounces = dict(drops=6, tube=2).get(shot, 3); c.glossy_bounces = 2 if shot == 'tube' else 3; c.diffuse_bounces = 1; c.transmission_bounces = 6; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4
 r.use_persistent_data = True; r.use_motion_blur = True; r.motion_blur_shutter = .45
 r.resolution_x = width; r.resolution_y = width*16//9; r.fps = 30
 sc.view_settings.view_transform = 'AgX' if shot != 'tube' else 'Standard'
@@ -319,4 +319,4 @@ pick = sys.argv[3] if len(sys.argv) > 3 else 'all'
 for f in (range(LEN) if pick == 'all' else map(int, pick.split(','))):
     p = os.path.join(out, f'{shot}_{f:04d}.jpg')
     if pick == 'all' and os.path.exists(p): continue
-    sc.frame_set(f); r.filepath = p; bpy.ops.render.render(write_still=True)
+    t0 = time.time(); sc.frame_set(f); r.filepath = p; bpy.ops.render.render(write_still=True); print('FRAME', shot, f, round(time.time()-t0, 1), flush=True)
