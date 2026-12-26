@@ -32,10 +32,10 @@ def put(bus, t, x, g=1., pan=0.):
     bus[i:i+len(x)] += x*g
 def load(f): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32).astype(float)
 def loud(x): return np.sqrt((x[np.abs(x) > .02]**2).mean())
-def master(vo, mus, fx, out):
+def master(vo, mus, fx, out, tail=.6):
     """Music and effects step back under the voice, then the mix is brought to -14 LUFS."""
     rev(mus, .16); rev(fx, .3)
     g = 1/(1+9*np.clip(np.convolve(np.abs(vo).max(1), np.ones(2400)/2400, 'same'), 0, .12))[:, None]
-    mix = vo*1.25+mus*g*.36+fx*np.sqrt(g)*.42; n = int(.6*SR); mix[-n:] *= np.linspace(1, 0, n)[:, None]
+    mix = vo*1.25+mus*g*.36+fx*np.sqrt(g)*.42; n = int(tail*SR); mix[-n:] *= np.linspace(1, 0, n)[:, None]
     mix = np.tanh(mix*1.05)/1.05; mix *= .89/max(.89, np.abs(mix).max())
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=14', '-ar', str(SR), out], input=mix.astype('<f4').tobytes(), check=True)
