@@ -16,132 +16,149 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--g)}
 .s{position:absolute;inset:0;overflow:hidden;visibility:hidden;background:var(--g)}
 .v{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0}
 .v video,.v img,#grid img{display:block;width:1080px;height:1920px}
-.t{position:absolute;left:96px;width:792px;text-align:center;direction:rtl;font-weight:800;line-height:1.4}
-.cap{position:absolute;left:96px;width:792px;top:1130px;text-align:center;direction:rtl;font-weight:700;font-size:50px;line-height:1.5;visibility:hidden}
-.cap b{font-weight:700;background:var(--g);padding:6px 26px 12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-#ask{position:absolute;left:96px;width:792px;top:470px;background:var(--p);border-radius:44px;padding:52px 52px 150px;direction:rtl}
-#ask p{font-weight:800;font-size:122px;line-height:1.35}#ask span{display:inline-block;margin-left:.22em}
-#ask small{display:block;font-weight:500;font-size:37px;line-height:1.7;color:var(--m);margin-top:18px}
-#crt{position:absolute;right:52px;top:78px;width:8px;height:120px;background:var(--a)}
-#send{position:absolute;left:44px;bottom:40px;width:92px;height:92px;border-radius:50%;background:var(--a)}
-#grid{position:absolute;left:0;top:0;transform-origin:540px 960px}#grid img{position:absolute}
-.ring{position:absolute;left:0;top:0;width:1080px;height:1920px;fill:none;stroke:var(--a);stroke-width:13;stroke-linecap:round}
+.ip{position:absolute;left:0;top:0;width:1080px;height:2340px;transform-origin:0 0;border-radius:168px;background:#000;box-shadow:0 0 0 30px #050505,0 0 0 44px #9a958f,0 0 0 50px #45423f}
+.ip .v{top:210px}
+.ip u{position:absolute;text-decoration:none}
+.ip .isl{left:372px;top:44px;width:336px;height:100px;border-radius:50px;background:#000;box-shadow:0 0 0 3px #17171a}
+.ip .isl:after{content:"";position:absolute;right:32px;top:32px;width:36px;height:36px;border-radius:50%;background:#15182a}
+.ip .clk{left:132px;top:60px;font-weight:700;font-size:54px;line-height:1.2;color:#fff;direction:ltr}
+.ip .bat{right:128px;top:74px;width:84px;height:40px;border-radius:13px;border:5px solid #8d8d91}.ip .bat:after{content:"";position:absolute;left:4px;top:4px;width:52px;height:22px;border-radius:6px;background:#fff}
+.ip .home{left:340px;bottom:26px;width:400px;height:14px;border-radius:7px;background:#e8e8ea}
+.ip .k{width:12px;border-radius:6px;background:#8a857f;z-index:-1}
+/* everything sits on the centre line, x = 540 */
+.t{position:absolute;left:0;width:1080px;text-align:center;direction:rtl;font-weight:800;line-height:1.4;white-space:nowrap}
+.cap{position:absolute;left:0;width:1080px;top:1480px;text-align:center;direction:rtl;font-weight:700;font-size:56px;line-height:1.5;visibility:hidden}
+.cap b{font-weight:700;background:var(--g);padding:6px 28px 14px}
+#ask{position:absolute;left:90px;width:900px;top:640px;background:var(--p);border-radius:48px;padding:56px 56px 164px;direction:rtl}
+#ask p{font-weight:800;font-size:132px;line-height:1.35;white-space:nowrap}#ask span{display:inline-block;margin-left:.22em}
+#ask small{display:block;font-weight:500;font-size:40px;line-height:1.7;color:var(--m);margin-top:20px}
+#crt{position:absolute;right:56px;top:86px;width:8px;height:124px;background:var(--a)}
+#send{position:absolute;left:48px;bottom:44px;width:100px;height:100px;border-radius:50%;background:var(--a)}
+#grid{position:absolute;left:0;top:0;transform-origin:0 0}#grid img{position:absolute}
+.ring{position:absolute;left:0;top:0;width:1080px;height:1920px;fill:none;stroke:var(--a);stroke-width:14;stroke-linecap:round}
 .ring path{stroke-dasharray:1000}
-.n{position:absolute;right:192px;max-width:760px;direction:rtl;background:var(--a);color:#fff;font-weight:700;font-size:50px;line-height:1.5;padding:22px 40px 28px;border-radius:40px 40px 8px 40px}
-.h{position:absolute;left:96px;width:792px;top:296px;direction:rtl;display:flex;align-items:center;justify-content:center;gap:30px;font-weight:800;font-size:92px;line-height:1.3}
-.h i{font-style:normal;flex:none;width:112px;height:112px;border-radius:50%;background:var(--a);color:#fff;font-size:66px;line-height:104px;text-align:center}
-.card{position:absolute;left:267px;top:462px;width:450px;height:800px;overflow:hidden;border-radius:28px;background:#000}
-#feed,.card{box-shadow:0 0 0 3px #3a393e}
-.card .v{transform:scale(.41667)}
-#feed{position:absolute;left:267px;top:462px;width:450px;height:800px;overflow:hidden;border-radius:28px;background:#000}
-#col{position:absolute;left:0;top:0;width:450px}
-.post{position:relative;height:800px;border-bottom:10px solid #000;background:var(--p)}
-.post:before{content:"";position:absolute;left:52px;right:52px;top:150px;height:380px;border-radius:20px;background:#2c2b2f}
-.post:after{content:"";position:absolute;right:52px;top:600px;width:250px;height:26px;border-radius:13px;background:#3a393e;box-shadow:-60px 54px 0 #2c2b2f}
-.post.b:before{border-radius:50%;left:75px;right:75px;top:180px;height:300px}.post .v{transform:scale(.41667);z-index:2}
-.tick{position:absolute;top:1228px;height:12px;width:130px;border-radius:6px;background:#fff;transform-origin:100% 50%}
-.btn{position:absolute;direction:rtl;font-weight:700;font-size:50px;line-height:1.4;padding:22px 44px 28px;border-radius:60px;background:#2c2b2f;white-space:nowrap}
-#one{left:142px;top:700px;width:700px;text-align:center;background:var(--a);color:#fff;font-size:62px;padding:36px 20px 44px;border-radius:80px}
-.row{position:absolute;left:96px;width:792px;direction:rtl;display:flex;align-items:center;gap:36px;font-weight:800;font-size:82px;line-height:1.4}
-.row svg{flex:none;width:110px;height:110px;fill:none;stroke:var(--k);stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
+#notes{position:absolute;left:0;width:1080px;top:640px;display:flex;flex-direction:column;align-items:center;gap:30px}
+.n{direction:rtl;background:var(--a);color:#fff;font-weight:700;font-size:52px;line-height:1.5;padding:24px 46px 32px;border-radius:44px;white-space:nowrap}
+.n.l{font-size:46px}
+.h{position:absolute;left:0;width:1080px;top:270px;direction:rtl;display:flex;align-items:center;justify-content:center;gap:32px;font-weight:800;font-size:108px;line-height:1.3}
+.h i{font-style:normal;flex:none;width:124px;height:124px;border-radius:50%;background:var(--a);color:#fff;font-size:72px;line-height:114px;text-align:center}
+#col{position:absolute;left:0;top:0;width:1080px}
+.post{position:relative;height:1920px;border-bottom:20px solid #000;background:var(--p);overflow:hidden}
+.post:before{content:"";position:absolute;left:120px;width:840px;top:360px;height:840px;border-radius:50px;background:#2c2b2f}
+.post:after{content:"";position:absolute;left:120px;top:1340px;width:840px;height:62px;border-radius:31px;background:#3a393e;box-shadow:0 134px 0 #2c2b2f}
+.post.b:before{border-radius:50%}.post .v{z-index:2;top:0}
+.tick{position:absolute;top:1780px;height:24px;width:280px;border-radius:12px;background:#fff;transform-origin:100% 50%}
+.btn{position:absolute;direction:rtl;font-weight:700;font-size:54px;line-height:1.4;padding:24px 48px 32px;border-radius:64px;background:#2c2b2f;white-space:nowrap}
+.big{left:140px;width:800px;text-align:center;background:var(--a);color:#fff;font-size:70px;padding:38px 20px 48px;border-radius:90px}
+.row{position:absolute;left:210px;width:660px;direction:rtl;display:flex;align-items:center;gap:40px;font-weight:800;font-size:94px;line-height:1.4;white-space:nowrap}
+.row svg{flex:none;width:122px;height:122px;fill:none;stroke:var(--k);stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
 .row .ck{stroke:var(--a);stroke-width:13;stroke-dasharray:1000}
-#logo{position:absolute;left:172px;top:560px;width:640px;fill:none;stroke:var(--a);stroke-width:8;stroke-linejoin:miter;overflow:visible}
+#logo{position:absolute;left:190px;top:650px;width:700px;fill:none;stroke:var(--a);stroke-width:8;stroke-linejoin:miter;overflow:visible}
 #logo path{stroke-dasharray:1000}
-#num{position:absolute;left:96px;width:792px;top:1000px;text-align:center;direction:ltr;font-weight:700;font-size:62px}
-#cta{left:142px;top:812px;width:700px;text-align:center;background:var(--a);color:#fff;font-size:58px;padding:30px 20px 38px;border-radius:80px}
+#num{position:absolute;left:0;width:1080px;top:1130px;text-align:center;direction:ltr;font-weight:700;font-size:70px}
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="34.5" data-width="1080" data-height="1920">
   <div class="s" id="s1">
-    <div class="t" style="top:300px;font-size:112px">نفس الأداة</div>
-    <div class="v" id="a"><video id="va" src="assets/p1.mp4" muted playsinline data-start="0" data-duration="4" data-track-index="1"></video></div>
-    <div class="v" id="b"><video id="vb" src="assets/film.mp4" muted playsinline data-start="0" data-duration="5" data-track-index="2"></video></div>
+    <div class="t" id="same" style="top:300px;font-size:132px">نفس الأداة</div>
+    <div class="ip" id="b"><div class="v"><video id="vb" src="assets/film.mp4" muted playsinline data-start="0" data-duration="5" data-track-index="2"></video></div><u class="isl"></u><u class="clk">9:41</u><u class="bat"></u><u class="home"></u><u class="k" style="left:-60px;top:480px;height:90px"></u><u class="k" style="left:-60px;top:660px;height:170px"></u><u class="k" style="left:-60px;top:870px;height:170px"></u><u class="k" style="right:-60px;top:720px;height:270px"></u></div>
+    <div class="ip" id="a"><div class="v"><video id="va" src="assets/p1.mp4" muted playsinline data-start="0" data-duration="4" data-track-index="1"></video></div><u class="isl"></u><u class="clk">9:41</u><u class="bat"></u><u class="home"></u><u class="k" style="left:-60px;top:480px;height:90px"></u><u class="k" style="left:-60px;top:660px;height:170px"></u><u class="k" style="left:-60px;top:870px;height:170px"></u><u class="k" style="right:-60px;top:720px;height:270px"></u></div>
   </div>
   <div class="s" id="s2">
-    <div class="t" id="full" style="top:330px;font-size:46px;font-weight:500;color:var(--m)">الطلب كامل</div>
-    <div id="ask"><p><span>سوّ</span><span>لي</span><span>إعلان</span></p><b id="crt"></b><small>لخدمة تصميم الفيديوهات. ملف HTML واحد متحرك، عمودي 1080x1920. اطبع الكود فقط.</small>
-      <svg id="send" viewBox="0 0 92 92" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M46 66V27M29 43L46 26L63 43"/></svg></div>
+    <div class="t" id="full" style="top:540px;font-size:50px;font-weight:500;color:var(--m)">الطلب كامل</div>
+    <div id="ask"><p><span>سوّ</span><span>لي</span><span>إعلان</span></p><b id="crt"></b><small>لخدمة تصميم الفيديوهات. ملف HTML واحد متحرك، عمودي 1080x1920. اطبع الكود فقط.</small><svg id="send" viewBox="0 0 92 92" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M46 66V27M29 43L46 26L63 43"/></svg></div>
   </div>
   <div class="s" id="s3">
     <div id="grid"></div>
-    <div class="v" id="c"><video id="vc" src="assets/p2.mp4" muted playsinline data-start="8.3" data-duration="3.2" data-track-index="3"></video></div>
+    <div class="ip" id="c"><div class="v"><video id="vc" src="assets/p2.mp4" muted playsinline data-start="8.3" data-duration="4.65" data-track-index="3"></video></div><u class="isl"></u><u class="clk">9:41</u><u class="bat"></u><u class="home"></u><u class="k" style="left:-60px;top:480px;height:90px"></u><u class="k" style="left:-60px;top:660px;height:170px"></u><u class="k" style="left:-60px;top:870px;height:170px"></u><u class="k" style="right:-60px;top:720px;height:270px"></u></div>
+    <div id="foot" style="position:absolute;left:0;top:1196px;width:1080px;height:724px;background:#17130f;opacity:0"></div>
+    <svg class="ring" viewBox="0 0 1080 1920"><path pathLength="1000" id="r1"/></svg>
   </div>
-  <div class="s" id="s4" style="background:#17130f"><div class="v" id="nm"><img src="assets/name.jpg"></div>
-    <svg class="ring" viewBox="0 0 1080 1920"><path pathLength="1000" id="r1" d="M790 690C640 600 250 610 150 730C80 840 260 900 510 895C780 890 900 800 820 700C790 665 720 650 660 648"/></svg></div>
-  <div class="s" id="s5" style="background:#17130f"><div class="v" id="ph"><img src="assets/phone.jpg"></div>
-    <svg class="ring" viewBox="0 0 1080 1920"><path pathLength="1000" id="r2" d="M890 690C740 620 170 625 85 745C40 850 260 895 510 890C810 885 990 805 925 710C890 670 800 655 720 652"/></svg></div>
-  <div class="s" id="s6">
-    <div class="v" id="d" style="opacity:.5"><video id="vd" src="assets/build.mp4" muted playsinline data-start="13.9" data-duration="2.9" data-track-index="4"></video></div>
-    <div class="n" style="top:330px">ابغى هوك يجذب المشاهد</div>
-    <div class="n" style="top:490px">تعطي كل ستايل حقه</div>
-    <div class="n" style="top:650px">لاتستخدم بلندر</div>
-    <div class="n" style="top:810px">لو تخلي التعليق الصوتي ينطقها افضل</div>
+  <div class="s" id="s4"><div class="ip" id="ph"><div class="v"><img src="assets/phone.jpg"></div><u class="isl"></u><u class="clk">9:41</u><u class="bat"></u><u class="home"></u><u class="k" style="left:-60px;top:480px;height:90px"></u><u class="k" style="left:-60px;top:660px;height:170px"></u><u class="k" style="left:-60px;top:870px;height:170px"></u><u class="k" style="right:-60px;top:720px;height:270px"></u></div>
+    <div style="position:absolute;left:0;top:1690px;width:1080px;height:230px;background:#17130f"></div>
+    <svg class="ring" viewBox="0 0 1080 1920"><path pathLength="1000" id="r2"/></svg></div>
+  <div class="s" id="s5">
+    <div class="v" id="d" style="opacity:.45"><video id="vd" src="assets/build.mp4" muted playsinline data-start="13.9" data-duration="2.9" data-track-index="4"></video></div>
+    <div id="notes"><div class="n">ابغى هوك يجذب المشاهد</div><div class="n">تعطي كل ستايل حقه</div><div class="n">لاتستخدم بلندر</div><div class="n l">لو تخلي التعليق الصوتي ينطقها افضل</div></div>
   </div>
-  <div class="s" id="s7"><div class="t" id="q" style="top:700px;font-size:140px;white-space:nowrap">وش الفرق؟</div><div id="ln" style="position:absolute;left:0;top:956px;width:1080px;height:8px;background:var(--a);transform-origin:100% 50%"></div></div>
-  <div class="s" id="s8"><div class="h"><i>1</i><span>فكرة وحدة</span></div>
-    <div class="card" id="k1"><div class="v"><video id="vi" src="assets/idea.mp4" muted playsinline data-start="17.9" data-duration="3" data-track-index="5"></video></div></div></div>
-  <div class="s" id="s9"><div class="h"><i>2</i><span>هوك</span></div>
-    <div id="feed"><div id="col"></div></div><div class="tick" style="left:567px"></div><div class="tick" style="left:427px"></div><div class="tick" style="left:287px"></div></div>
-  <div class="s" id="s10"><div class="h"><i>3</i><span>طلب واحد</span></div>
-    <div class="btn x" style="left:110px;top:520px">تابعنا</div><div class="btn x" style="left:420px;top:500px">حمّل التطبيق</div><div class="btn x" style="left:130px;top:640px">زر موقعنا</div><div class="btn x" style="left:520px;top:660px">اتصل الآن</div><div class="btn x" style="left:100px;top:900px">اضغط هنا</div><div class="btn x" style="left:440px;top:880px">شارك الفيديو</div><div class="btn x" style="left:180px;top:1040px">اشترك</div><div class="btn x" style="left:500px;top:1020px">احجز موعدك</div>
-    <div class="btn" id="one">أرسل منتجك واتساب</div></div>
-  <div class="s" id="s11"><div class="t" id="chk" style="top:310px;font-size:104px">إعلانك فيه:</div>
-    <div class="row" style="top:530px"><svg viewBox="0 0 110 110"><rect x="8" y="8" width="94" height="94" rx="16"/><path class="ck" pathLength="1000" d="M30 56L49 76L84 32"/></svg><span>فكرة وحدة؟</span></div>
-    <div class="row" style="top:720px"><svg viewBox="0 0 110 110"><rect x="8" y="8" width="94" height="94" rx="16"/><path class="ck" pathLength="1000" d="M30 56L49 76L84 32"/></svg><span>هوك؟</span></div>
-    <div class="row" id="miss" style="top:910px"><svg viewBox="0 0 110 110"><rect id="box" x="8" y="8" width="94" height="94" rx="16"/></svg><span>طلب واحد؟</span></div></div>
-  <div class="s" id="s12"><svg id="logo" viewBox="0 0 206 56"><path pathLength="1000" d="M6 52V4"/><path pathLength="1000" d="M38 5L10 28L39 51"/><path pathLength="1000" d="M72 8A20 20 0 1 1 71.9 8H73"/><path pathLength="1000" d="M108 48V8H122A20 20 0 0 1 122 48H104"/><path pathLength="1000" d="M160 8H196L164 48H202"/></svg>
-    <div class="btn" id="cta">أرسل إعلانك واتساب</div><div id="num">+966 50 988 0896</div></div>
+  <div class="s" id="s6"><div class="t" id="q" style="top:785px;font-size:150px">وش الفرق؟</div><div id="ln" style="position:absolute;left:140px;top:1050px;width:800px;height:12px;background:var(--a);transform-origin:100% 50%"></div></div>
+  <div class="s" id="s7"><div class="h"><i>1</i><span>فكرة وحدة</span></div>
+    <div class="ip" id="k1"><div class="v"><video id="vi" src="assets/idea.mp4" muted playsinline data-start="17.9" data-duration="3" data-track-index="5"></video></div><u class="isl"></u><u class="clk">9:41</u><u class="bat"></u><u class="home"></u><u class="k" style="left:-60px;top:480px;height:90px"></u><u class="k" style="left:-60px;top:660px;height:170px"></u><u class="k" style="left:-60px;top:870px;height:170px"></u><u class="k" style="right:-60px;top:720px;height:270px"></u></div></div>
+  <div class="s" id="s8"><div class="h"><i>2</i><span>هوك</span></div>
+    <div id="fw"><div class="ip" id="feed"><div class="v"><div id="col"></div><div class="tick" style="left:710px"></div><div class="tick" style="left:400px"></div><div class="tick" style="left:90px"></div></div><u class="isl"></u><u class="clk">9:41</u><u class="bat"></u><u class="home"></u><u class="k" style="left:-60px;top:480px;height:90px"></u><u class="k" style="left:-60px;top:660px;height:170px"></u><u class="k" style="left:-60px;top:870px;height:170px"></u><u class="k" style="right:-60px;top:720px;height:270px"></u></div></div></div>
+  <div class="s" id="s9"><div class="h"><i>3</i><span>طلب واحد</span></div><div class="btn x" style="left:300px;top:650px">تابعنا</div><div class="btn x" style="left:740px;top:640px">حمّل التطبيق</div><div class="btn x" style="left:330px;top:800px">زر موقعنا</div><div class="btn x" style="left:770px;top:810px">اتصل الآن</div><div class="btn x" style="left:310px;top:960px">اضغط هنا</div><div class="btn x" style="left:750px;top:980px">شارك الفيديو</div><div class="btn x" style="left:330px;top:1120px">اشترك</div><div class="btn x" style="left:740px;top:1140px">احجز موعدك</div>
+    <div class="btn big" id="one" style="top:900px">أرسل منتجك واتساب</div></div>
+  <div class="s" id="s10"><div class="t" id="chk" style="top:550px;font-size:124px">إعلانك فيه:</div>
+    <div class="row" style="top:820px"><svg viewBox="0 0 110 110"><rect  x="8" y="8" width="94" height="94" rx="16"/><path class="ck" pathLength="1000" d="M30 56L49 76L84 32"/></svg><span>فكرة وحدة؟</span></div>
+    <div class="row" style="top:1010px"><svg viewBox="0 0 110 110"><rect  x="8" y="8" width="94" height="94" rx="16"/><path class="ck" pathLength="1000" d="M30 56L49 76L84 32"/></svg><span>هوك؟</span></div>
+    <div class="row" id="miss" style="top:1200px"><svg viewBox="0 0 110 110"><rect id="box" x="8" y="8" width="94" height="94" rx="16"/></svg><span>طلب واحد؟</span></div></div>
+  <div class="s" id="s11"><svg id="logo" viewBox="0 0 206 56"><path pathLength="1000" d="M6 52V4"/><path pathLength="1000" d="M38 5L10 28L39 51"/><path pathLength="1000" d="M72 8A20 20 0 1 1 71.9 8H73"/><path pathLength="1000" d="M108 48V8H122A20 20 0 0 1 122 48H104"/><path pathLength="1000" d="M160 8H196L164 48H202"/></svg>
+    <div class="btn big" id="cta" style="top:920px">أرسل إعلانك واتساب</div><div id="num">+966 50 988 0896</div></div>
   <div class="cap" id="c1"><b>مرتّب، بس ينفع لأي أحد.</b></div>
   <div class="cap" id="c2"><b>حتى الاسم، فاضي.</b></div>
   <div class="cap" id="c3"><b>والثاني، كان معه مخرج.</b></div>
   <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="34.5" data-track-index="9"></audio>
 </div>
 <script>
-const $ = s => document.querySelector(s), tl = gsap.timeline({ paused: true });
-for (let r = -1; r < 2; r++) for (let c = -1; c < 2; c++) if (r || c) $('#grid').insertAdjacentHTML('beforeend', `<img src="assets/grid.jpg" style="left:${c * 1140}px;top:${r * 1980}px">`);
-for (let i = 0; i < 9; i++) $('#col').insertAdjacentHTML('beforeend', `<div class="post${i % 2 ? ' b' : ''}"></div>`);
-$('#col').insertAdjacentHTML('beforeend', '<div class="post" style="background:#000"><div class="v"><video id="vh" src="assets/hook.mp4" muted playsinline data-start="21" data-duration="3.6" data-track-index="6"></video></div></div>');
-const cuts = [0, 5, 8.3, 11.5, 12.7, 13.9, 16.75, 17.9, 20.85, 24.55, 27.9, 30.9, 34.5];
-cuts.slice(0, -1).forEach((t, i) => { tl.set('#s' + (i + 1), { visibility: 'visible' }, t); if (i < 11) tl.set('#s' + (i + 1), { visibility: 'hidden' }, cuts[i + 1]); });
-const cap = (id, a, b) => tl.fromTo(id, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: .22, ease: 'power3.out' }, a).to(id, { autoAlpha: 0, duration: .12 }, b);
-cap('#c1', 8.55, 11.3); cap('#c2', 11.6, 13.7); cap('#c3', 14, 16.55);
+const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)], tl = gsap.timeline({ paused: true });
+const ft = (t, e, a, b, d, ease = 'expo.out') => tl.fromTo(e, a, { ...b, duration: d, ease, immediateRender: false }, t);
+for (let r = -1; r < 2; r++) for (let c = -1; c < 2; c++) if (r || c) $('#grid').insertAdjacentHTML('beforeend', `<div class="ip" style="left:${c * 1260}px;top:${r * 2560}px"><div class="v"><img src="assets/grid.jpg"></div>${$('#a').innerHTML.split('</div>').pop()}</div>`);
+for (let i = 0; i < 9; i++) $('#col').insertAdjacentHTML('beforeend', i ? `<div class="post${i % 2 ? ' b' : ''}"></div>` : '<div class="post"><div class="v"><img src="assets/last.jpg"></div></div>');
+$('#col').insertAdjacentHTML('beforeend', '<div class="post" style="background:#000;border:0"><div class="v"><video id="vh" src="assets/hook.mp4" muted playsinline data-start="21" data-duration="3.6" data-track-index="6"></video></div></div>');
+// a hand-drawn loop round a point, a little open where it closes
+const loop = (id, x, y, rx, ry) => $(id).setAttribute('d', [...Array(49)].map((_, i) => { const a = -.9 - i / 48 * 6.65, k = 1 + .07 * i / 48; return `${i ? 'L' : 'M'}${(x + rx * k * Math.cos(a)).toFixed(1)} ${(y + ry * k * Math.sin(a)).toFixed(1)}`; }).join(''));
+loop('#r1', 540, 880, 455, 125); loop('#r2', 540, 880, 455, 95);
 
-// hook: both results side by side, then each one takes the whole screen
-gsap.set('#a', { x: 498, y: 500, scale: .36, borderRadius: 60 }); gsap.set('#b', { x: 97, y: 500, scale: .36, borderRadius: 60 });
-tl.fromTo('#a', { x: 498, y: 500, scale: .36 }, { x: 0, y: 0, scale: 1, borderRadius: 0, duration: .42, ease: 'expo.inOut' }, 1.95)
-  .set('#b', { x: 540, y: 960, scale: 0 }, 2.5)
-  .fromTo('#b', { x: 540, y: 960, scale: 0 }, { x: 0, y: 0, scale: 1, borderRadius: 0, duration: .34, ease: 'expo.in', immediateRender: false }, 3.36);
+// a phone centred on x, y
+const ip = (s, x = 540, y = 960) => ({ x: x - 540 * s, y: y - 1170 * s, scale: s });
+gsap.set('.cap', { autoAlpha: 0 }); gsap.set(['#k1', '#feed'], ip(.42, 540, 1010));
+const cuts = [0, 5, 8.3, 12.95, 13.9, 16.8, 17.9, 20.85, 24.6, 27.9, 30.9];
+cuts.forEach((t, i) => { tl.set('#s' + (i + 1), { visibility: 'visible' }, t); if (i < 10) tl.set('#s' + (i + 1), { visibility: 'hidden' }, cuts[i + 1]); });
+const cap = (id, a, b) => { ft(a, id, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0 }, .22, 'power3.out'); tl.to(id, { autoAlpha: 0, duration: .12 }, b); };
+cap('#c1', 8.65, 11.2); cap('#c2', 11.75, 12.83); cap('#c3', 14, 16.3);
+
+// hook. the right card grows to the full frame while the left one leaves; later the left one comes back and pushes it out
+gsap.set('#a', ip(.39, 795, 1050)); gsap.set('#b', ip(.39, 285, 1050));
+tl.to('#b', { x: -560, duration: .34, ease: 'power3.in' }, 1.85).to('#same', { y: -700, duration: .34, ease: 'power3.in' }, 1.85)
+  .to('#a', { x: 0, y: -210, scale: 1, duration: .5, ease: 'expo.inOut' }, 2)
+  .set('#b', { x: -1180, y: -210, scale: 1 }, 2.7).to('#b', { x: 0, duration: .45, ease: 'expo.inOut' }, 3.28).to('#a', { x: 1180, duration: .45, ease: 'expo.inOut' }, 3.28);
 // the whole prompt
-tl.fromTo('#ask', { y: 260, scale: .92 }, { y: 0, scale: 1, duration: .5, ease: 'expo.out' }, 5).fromTo('#full', { opacity: 0 }, { opacity: 1, duration: .3 }, 5.2);
-[6.85, 7.05, 7.22].forEach((t, i) => tl.fromTo($('#ask p').children[i], { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .22, ease: 'back.out(2)' }, t));
-tl.set('#crt', { opacity: 0 }, 5.6).set('#crt', { opacity: 1 }, 6).set('#crt', { opacity: 0 }, 6.4).set('#crt', { opacity: 1 }, 6.65).set('#crt', { opacity: 0 }, 6.85);
-tl.fromTo('#ask small', { opacity: 0 }, { opacity: 1, duration: .25 }, 5.4).fromTo('#send', { scale: 1, transformOrigin: '50% 50%' }, { scale: .78, duration: .1, yoyo: true, repeat: 1 }, 7.88).to('#ask', { y: -1500, duration: .32, ease: 'expo.in' }, 8.06);
-// tidy, and the same for anyone
-tl.fromTo('#c', { y: 1920 }, { y: 0, duration: .3, ease: 'expo.out' }, 8.3);
-gsap.set('#grid', { opacity: 0 }); tl.set('#grid', { opacity: 1 }, 9.6);
-tl.fromTo('#c', { scale: 1, x: 0, y: 0 }, { scale: .3, x: 334, y: 562, duration: .7, ease: 'expo.inOut', immediateRender: false }, 9.65).fromTo('#grid', { scale: 1, x: 0, y: 0 }, { scale: .3, x: -44, y: -110, duration: .7, ease: 'expo.inOut' }, 9.65);
-const zoom = (id, x, y, s, t, cx = 480) => tl.fromTo(id, { x: cx - x * s * 1.25, y: 760 - y * s * 1.25, scale: s * 1.25 }, { x: cx - x * s, y: 760 - y * s, scale: s, duration: 1.2, ease: 'expo.out' }, t);
-zoom('#nm', 846, 1782, 1.9, 11.5); zoom('#ph', 540, 1204, 1.05, 12.7, 513);
-tl.fromTo('#r1', { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: .5, ease: 'power2.inOut' }, 11.85).fromTo('#r2', { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: .45, ease: 'power2.inOut' }, 12.9);
+ft(5, '#ask', { y: 1300 }, { y: 0 }, .5); ft(5.25, '#full', { opacity: 0 }, { opacity: 1 }, .3); gsap.set(['#full', '#ask small', '#ask span'], { opacity: 0 });
+[6.85, 7.05, 7.22].forEach((t, i) => ft(t, $('#ask p').children[i], { opacity: 0, y: 40 }, { opacity: 1, y: 0 }, .22, 'back.out(2)'));
+[[5.6, 0], [6, 1], [6.4, 0], [6.65, 1], [6.85, 0]].forEach(([t, o]) => tl.set('#crt', { opacity: o }, t));
+ft(5.4, '#ask small', { opacity: 0 }, { opacity: 1 }, .25);
+tl.to('#send', { scale: .78, transformOrigin: '50% 50%', duration: .08, yoyo: true, repeat: 1 }, 7.88).to('#ask', { y: -1500, duration: .26, ease: 'power3.in' }, 8.04).to('#full', { y: -1400, duration: .26, ease: 'power3.in' }, 8.04);
+// tidy; the same ad for anyone; then straight into the empty name
+const on = (px, py, s) => ({ x: 540 - px * s, y: 880 - (py + 210) * s, scale: s });
+const A = ip(.5, 540, 810), B = ip(.172, 540, 800), Z = on(846, 1782, 2.35);
+gsap.set('#c', { ...A, y: 2000 }); gsap.set('#grid', { ...A, opacity: 0 });
+ft(8.3, '#c', { y: 2000 }, { y: A.y }, .4); tl.to('#grid', { opacity: 1, duration: .2, ease: 'none' }, 9.82).to('#foot', { opacity: 1, duration: .15, ease: 'none' }, 11.6);
+tl.to(['#c', '#grid'], { ...B, duration: .6, ease: 'expo.inOut' }, 9.65).to(['#c', '#grid'], { ...Z, duration: .6, ease: 'expo.inOut' }, 11.2).set('#grid', { opacity: 0 }, 11.8);
+ft(11.9, '#r1', { strokeDashoffset: 1000 }, { strokeDashoffset: 0 }, .45, 'power2.inOut'); gsap.set(['#r1', '#r2'], { strokeDashoffset: 1000 });
+ft(12.95, '#ph', on(540, 1204, 1.24), on(540, 1204, 1.15), .9); ft(13.05, '#r2', { strokeDashoffset: 1000 }, { strokeDashoffset: 0 }, .4, 'power2.inOut');
 // the director's notes
-document.querySelectorAll('.n').forEach((e, i) => tl.fromTo(e, { scale: 0, transformOrigin: '100% 100%' }, { scale: 1, duration: .34, ease: 'back.out(1.7)' }, 14 + i * .5));
-tl.to('.n', { x: 1100, duration: .3, stagger: .04, ease: 'expo.in' }, 16.25);
-tl.fromTo('#q', { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: .3, ease: 'expo.out' }, 16.82).fromTo('#ln', { scaleX: 0 }, { scaleX: 1, duration: .5, ease: 'expo.inOut' }, 17.2);
-['#s8', '#s9', '#s10'].forEach((s, i) => tl.fromTo(s + ' .h i', { scale: 0 }, { scale: 1, duration: .4, ease: 'back.out(2)' }, cuts[7 + i]).fromTo(s + ' .h span', { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: .35, ease: 'expo.out' }, cuts[7 + i] + .06));
-tl.fromTo('#k1', { y: 700 }, { y: 0, duration: .45, ease: 'expo.out' }, 17.9);
-// scrolling, scrolling, stop
-tl.fromTo('#col', { y: 0 }, { y: -7200, duration: .95, ease: 'power1.in' }, 20.85).fromTo('#feed', { scale: 1 }, { scale: 1.05, duration: .12, yoyo: true, repeat: 1, ease: 'power2.out' }, 21.8);
-document.querySelectorAll('.tick').forEach((e, i) => tl.fromTo(e, { scaleX: 0 }, { scaleX: 1, duration: .45, ease: 'none' }, 22.5 + i * .5));
+gsap.set('.n', { scale: 0 }); all('.n').forEach((e, i) => ft(14 + i * .5, e, { scale: 0 }, { scale: 1 }, .34, 'back.out(1.6)'));
+tl.to('#notes', { y: -1500, duration: .34, ease: 'power3.in' }, 16.42).to('#d', { opacity: 0, duration: .3 }, 16.45);
+ft(16.8, '#q', { y: 500 }, { y: 0 }, .35); gsap.set('#ln', { scaleX: 0 }); ft(17.12, '#ln', { scaleX: 0 }, { scaleX: 1 }, .35, 'expo.inOut'); tl.to(['#q', '#ln'], { y: -1300, duration: .26, ease: 'power3.in' }, 17.63);
+// three answers. the card never leaves its place between the first and the second
+['#s7', '#s8', '#s9'].forEach((s, i) => { ft(cuts[6 + i], s + ' .h i', { scale: 0 }, { scale: 1 }, .35, 'back.out(1.8)'); ft(cuts[6 + i], s + ' .h span', { opacity: 0, y: 40 }, { opacity: 1, y: 0 }, .3); });
+ft(17.9, '#k1', { y: 2000 }, { y: 1010 - 1170 * .42 }, .45);
+ft(20.85, '#col', { y: 0 }, { y: -1920 * 9 }, .95, 'power1.in'); tl.to('#fw', { scale: 1.04, transformOrigin: '540px 1010px', duration: .1, yoyo: true, repeat: 1, ease: 'power2.out' }, 21.8);
+gsap.set('.tick', { scaleX: 0 }); all('.tick').forEach((e, i) => ft(22.5 + i * .5, e, { scaleX: 0 }, { scaleX: 1 }, .45, 'none'));
+tl.to('#fw', { y: 1700, duration: .28, ease: 'power3.in' }, 24.32).to('#s8 .h', { opacity: 0, duration: .12 }, 24.48);
 // eight requests, then one
-document.querySelectorAll('.x').forEach((e, i) => tl.fromTo(e, { scale: 0, rotation: (i % 3 - 1) * 7 }, { scale: 1, duration: .16, ease: 'back.out(2)' }, 24.6 + i * .05).to(e, { x: (i % 2 ? 1 : -1) * 1100, y: (i - 4) * 90, rotation: (i % 2 ? 1 : -1) * 50, duration: .4, ease: 'expo.in' }, 25.0 + i * .012));
-tl.fromTo('#one', { scale: 0 }, { scale: 1, duration: .5, ease: 'back.out(1.8)' }, 25.36).to('#one', { scale: 1.09, duration: .16, yoyo: true, repeat: 1, ease: 'power2.out' }, 26.1).to('#one', { scale: .92, duration: .1, yoyo: true, repeat: 1 }, 26.95);
+gsap.set('.x', { xPercent: -50, scale: 0 }); gsap.set('#one', { scale: 0 });
+all('.x').forEach((e, i) => { ft(24.6 + i * .04, e, { scale: 0, rotation: (i % 3 - 1) * 5 }, { scale: 1 }, .16, 'back.out(2)'); tl.to(e, { x: (i % 2 ? 1 : -1) * 900, rotation: (i % 2 ? 1 : -1) * 30, duration: .3, ease: 'power3.in' }, 25.08 + (i >> 1) * .03); });
+ft(25.42, '#one', { scale: 0 }, { scale: 1 }, .45, 'back.out(1.7)'); tl.to('#one', { scale: 1.08, duration: .16, yoyo: true, repeat: 1, ease: 'power2.out' }, 26.2).to('#one', { scale: .92, duration: .1, yoyo: true, repeat: 1 }, 26.95).to('#one', { scale: 0, duration: .24, ease: 'power3.in' }, 27.62).to('#s9 .h', { opacity: 0, duration: .15 }, 27.7);
 // check yours
-tl.fromTo('#chk', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .35, ease: 'expo.out' }, 27.92).fromTo('.row', { x: 160, opacity: 0 }, { x: 0, opacity: 1, duration: .4, stagger: .1, ease: 'expo.out' }, 28);
-document.querySelectorAll('.ck').forEach((e, i) => tl.fromTo(e, { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: .25, ease: 'power2.out' }, 28.75 + i * .4));
+ft(27.9, '#chk', { opacity: 0, y: 60 }, { opacity: 1, y: 0 }, .35); gsap.set('.row', { opacity: 0 }); all('.row').forEach((e, i) => ft(28 + i * .1, e, { opacity: 0, y: 60 }, { opacity: 1, y: 0 }, .35)); gsap.set('.ck', { strokeDashoffset: 1000 });
+all('.ck').forEach((e, i) => ft(28.75 + i * .4, e, { strokeDashoffset: 1000 }, { strokeDashoffset: 0 }, .25, 'power2.out'));
 tl.to('#miss', { color: '#FF2A22', duration: .1 }, 29.75).to('#box', { stroke: '#FF2A22', duration: .1 }, 29.75).to('#miss', { x: -14, duration: .06, yoyo: true, repeat: 7, ease: 'sine.inOut' }, 29.75);
-tl.fromTo('#logo path', { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: .6, stagger: .09, ease: 'power3.inOut' }, 30.9).to('#logo', { stroke: '#D8B26A', duration: .4 }, 32)
-  .fromTo('#cta', { scale: 0 }, { scale: 1, duration: .45, ease: 'back.out(1.7)' }, 31.5).fromTo('#num', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .35, ease: 'expo.out' }, 31.85).to('#cta', { scale: 1.06, duration: .18, yoyo: true, repeat: 1 }, 33);
+tl.to(['#chk', '.row'], { y: -1500, duration: .3, ease: 'power3.in' }, 30.58);
+gsap.set('#logo path', { strokeDashoffset: 1000 }); gsap.set('#cta', { scale: 0 }); gsap.set('#num', { opacity: 0 });
+all('#logo path').forEach((e, i) => ft(30.9 + i * .09, e, { strokeDashoffset: 1000 }, { strokeDashoffset: 0 }, .55, 'power3.inOut')); tl.to('#logo', { stroke: '#D8B26A', duration: .4 }, 32);
+ft(31.5, '#cta', { scale: 0 }, { scale: 1 }, .45, 'back.out(1.6)'); ft(31.85, '#num', { opacity: 0, y: 30 }, { opacity: 1, y: 0 }, .35); tl.to('#cta', { scale: 1.05, duration: .18, yoyo: true, repeat: 1 }, 33);
 window.__timelines = window.__timelines || {};
 window.__timelines.main = tl;
 </script>
