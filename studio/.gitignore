@@ -10,3 +10,7 @@ projects/*/.hyperframes/
 projects/*/script.json
 projects/*/script.pdf
 projects/*/subs.srt
+# يتولّد من 3d/shots.py و sound.py
+projects/*/assets/3d.mp4
+projects/*/assets/mix.wav
+__pycache__/
