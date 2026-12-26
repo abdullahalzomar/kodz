@@ -35,9 +35,14 @@ def rev(bus, amt, d=1.8):
         k = np.roll(ir, c*331); w = np.fft.irfft(np.fft.rfft(m, L)*np.fft.rfft(k, L), L)[:N]; bus[:, c] += w*amt/np.sqrt((ir**2).sum())
 
 # voice: src in, src out, place in film
-raw = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{here}/footage/vo.mp3', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout, np.float32)
+load = lambda f: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{here}/footage/{f}', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32)
+raw = load('vo.mp3'); words = load('words.mp3')
 for a, b, t in ((0, 2.1, .3), (2.48, 4.45, 3.1), (5.66, 7.85, 6.6), (8.62, 11.6, 10.6), (12.15, 14.2, 19.), (14.94, 17.7, 23.), (18.17, 20.2, 33.7), (20.86, 23.25, 37.7), (23.7, 25.6, 51.5), (25.99, 28.36, 55.5)):
     put(vo, t, env(raw[int(a*SR):int(b*SR)].astype(float), .01, .06))
+loud = lambda x: np.sqrt((x[np.abs(x) > .02]**2).mean())
+# the three big words, each on its hit and a touch louder than the narration
+for a, b, t in ((.06, .74, 27.53), (1.79, 2.56, 28.5), (3.47, 4.2, 29.5)):
+    w = words[int(a*SR):int(b*SR)].astype(float); put(vo, t, env(w*loud(raw)/loud(w)*1.2, .008, .08))
 vo *= .5/np.sqrt((vo[np.abs(vo).max(1) > .02]**2).mean())*.32
 
 # 0–6 promise
@@ -102,6 +107,8 @@ put(fx, 54.8, whoosh(.5), .5); put(mus, 57.4, boom(2.5, 40), .55); put(fx, 57.4,
 rev(mus, .16); rev(fx, .3)
 key = np.convolve(np.abs(vo).max(1), np.ones(2400)/2400, 'same'); g = 1/(1+9*np.clip(key, 0, .12))
 for c in (0, 1): mus[:, c] *= np.minimum(g, 1); fx[:, c] *= np.sqrt(g)
+for t in (27.53, 28.5, 29.5): # the beat makes room for each word
+    i = int((t-.02)*SR); n = int(.72*SR); d = np.interp(np.arange(n)/SR, [0, .03, .55, .72], [1, .5, .5, 1])[:, None]; mus[i:i+n] *= d
 mix = vo*1.25+mus*.36+fx*.42; mix[-int(.8*SR):] *= np.linspace(1, 0, int(.8*SR))[:, None]
 mix = np.tanh(mix*1.05)/1.05; mix *= .89/max(.89, np.abs(mix).max())
 w = wave.open('/tmp/kodz_mix.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype('<i2').tobytes()); w.close()
