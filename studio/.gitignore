@@ -6,3 +6,7 @@ projects/*/renders/
 projects/*/out/
 projects/*/snapshots/
 projects/*/.hyperframes/
+# المستودع عام، وسكربت العميل خاص. لرفعه عمدًا: git add -f
+projects/*/script.json
+projects/*/script.pdf
+projects/*/subs.srt

@@ -5,6 +5,7 @@
   "engines": { "node": ">=22.19.0" },
   "scripts": {
     "new": "node scripts/new.mjs",
+    "script": "node scripts/script.mjs",
     "preview": "node scripts/hf.mjs preview",
     "check": "node scripts/hf.mjs check",
     "snap": "node scripts/hf.mjs snapshot",
