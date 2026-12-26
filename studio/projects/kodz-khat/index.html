@@ -76,7 +76,7 @@ svg{position:absolute;left:0;top:0;overflow:visible}
 
   <section id="reveal" class="clip" data-start="46.95" data-duration="4.4" data-track-index="7" style="background:#000">
     <div class="car" id="rcar"><div class="lights" id="li"></div>
-      <svg viewBox="0 0 1080 804"><path id="runner" pathLength="1" fill="none" stroke="#FF2415" stroke-width="7" stroke-linecap="round" style="filter:drop-shadow(0 0 14px #E10600)"/></svg>
+      <svg viewBox="0 0 1080 804"><path id="runner" pathLength="1000" fill="none" stroke="#FF2415" stroke-width="7" stroke-linecap="round" style="filter:drop-shadow(0 0 14px #E10600)"/></svg>
       <div class="flare" style="left:-55px;top:200px;width:600px;height:600px;background:radial-gradient(circle,#fff 0,rgb(214 228 255/.75) 7%,rgb(140 170 255/.2) 28%,transparent 66%)"></div>
       <div class="flare" style="left:-152px;top:380px;width:400px;height:200px;background:radial-gradient(closest-side,#fff 0,rgb(214 228 255/.6) 12%,transparent)"></div>
       <div class="flare" style="left:-500px;top:495px;width:1500px;height:10px;background:radial-gradient(closest-side,#fff,rgb(170 195 255/.55) 40%,transparent)"></div>
@@ -93,8 +93,8 @@ svg{position:absolute;left:0;top:0;overflow:visible}
 
   <section id="end" class="clip" data-start="55" data-duration="5" data-track-index="9">
     <svg class="f" viewBox="0 0 1080 1920" fill="none">
-      <g id="logo" transform="translate(215 560) scale(3.155)" stroke="#E10600" stroke-width="8" stroke-linejoin="miter"><path pathLength="1" d="M6 52V4"/><path pathLength="1" d="M38 5L10 28L39 51"/><path pathLength="1" d="M72 8A20 20 0 1 1 71.9 8H73"/><path pathLength="1" d="M108 48V8H122A20 20 0 0 1 122 48H104"/><path pathLength="1" d="M160 8H196L164 48H202"/></g>
-      <g id="btn"><rect id="bf" x="190" y="850" width="700" height="150" rx="75" fill="#E10600"/><path id="bo" pathLength="1" d="M540 850H815A75 75 0 0 1 815 1000H265A75 75 0 0 1 265 850H540" stroke="#E10600" stroke-width="8"/></g>
+      <g id="logo" transform="translate(215 560) scale(3.155)" stroke="#E10600" stroke-width="8" stroke-linejoin="miter"><path pathLength="1000" d="M6 52V4"/><path pathLength="1000" d="M38 5L10 28L39 51"/><path pathLength="1000" d="M72 8A20 20 0 1 1 71.9 8H73"/><path pathLength="1000" d="M108 48V8H122A20 20 0 0 1 122 48H104"/><path pathLength="1000" d="M160 8H196L164 48H202"/></g>
+      <g id="btn"><rect id="bf" x="190" y="850" width="700" height="150" rx="75" fill="#E10600"/><path id="bo" pathLength="1000" d="M540 850H815A75 75 0 0 1 815 1000H265A75 75 0 0 1 265 850H540" stroke="#E10600" stroke-width="8"/></g>
     </svg>
     <div class="t" id="cta" style="top:880px;right:190px;width:700px;text-align:center;font-size:58px;line-height:90px;color:#fff">أرسل منتجك واتساب</div>
     <div class="t" id="num" style="top:1050px;right:190px;width:700px;text-align:center;font-size:72px;line-height:1.5;direction:ltr;font-weight:700">+966 50 988 0896</div>
@@ -122,18 +122,18 @@ $('#fcar').innerHTML = FLAT; $('#c2').innerHTML = FLAT;
 const LINES = [['r', BODY], ['', SHIELD], ['', SIDE], ['', PILLAR], ['', BELT], ['', LAMP], ['', GRILL], ['', ell(F)], ['', ell(F, .66) + spokes(F)], ['', ell(R)], ['', ell(R, .66) + spokes(R)]];
 let zig = 'M20 470'; for (let i = 0; i < 50; i++) zig += `L${40 + i * 20} ${i % 2 ? 640 : 290}`;
 const NOWIN = `<clipPath id="ID"><path clip-rule="evenodd" d="${BODY}${SHIELD}${SIDE}${ell(F, 1.05)}${ell(R, 1.05)}"/></clipPath>`;
-const sketch = id => `${NOWIN.replace('ID', id)}<g clip-path="url(#${id})"><path class="hatch" pathLength="1" d="${zig}"/></g>` + LINES.map(([c, d]) => `<path class="line ${c}" pathLength="1" d="${d}"/>`).join('');
+const sketch = id => `${NOWIN.replace('ID', id)}<g clip-path="url(#${id})"><path class="hatch" pathLength="1000" d="${zig}"/></g>` + LINES.map(([c, d]) => `<path class="line ${c}" pathLength="1000" d="${d}"/>`).join('');
 $('#sketch').innerHTML = sketch('k1'); $('#c1').innerHTML = `<svg viewBox="0 0 1080 804"><g filter="url(#rough)">${sketch('k2')}</g></svg>`;
 for (const id of ['#li', '#li2']) $(id).innerHTML = [...Array(9)].map((_, i) => `<img src="assets/car/light${i}.jpg" alt="">`).join('');
 $('#runner').setAttribute('d', TOP);
 
 // ---------- doodles
 let knot = 'M150 620'; { const s = [[330, 380], [190, 640], [420, 560], [220, 400], [380, 690], [160, 500], [440, 470], [270, 700], [300, 360], [430, 640], [170, 560], [390, 420], [250, 600], [350, 520], [460, 600]]; let p = [150, 620]; s.forEach((q, i) => { knot += `C${p[0] + (i % 2 ? 130 : -90)} ${p[1] - 80} ${q[0] + (i % 3 ? -110 : 100)} ${q[1] + 70} ${q[0]} ${q[1]}`; p = q; }); }
-$('#doodle').innerHTML = `<path id="knot" pathLength="1" d="${knot}"/>
-<path class="ic" pathLength="1" d="M150 500H196L206 474H262L272 500H310V590H272L262 612H190L180 590H150ZM150 530H122M122 508V566M310 545H336M336 520V572M212 474V452M256 474V452M196 452H272"/>
-<path class="ic" pathLength="1" d="M440 545A46 46 0 1 1 440 544M440 545H556V580M524 545V572M418 545A20 20 0 1 1 418 544"/>
-<path class="ic" pathLength="1" d="M610 620L672 446H708L770 620M690 606V576M690 552V526M690 506V484M690 468V456"/>`;
-$('#man').innerHTML = `<g id="mg"><path pathLength="1" d="M890 440A56 56 0 1 1 889.9 439"/><path pathLength="1" d="M834 498V640M834 640L796 740M834 640L872 740"/><path pathLength="1" d="M834 540L782 598"/><path pathLength="1" id="arm" d="M834 540L900 520L880 470"/><path pathLength="1" id="eyes" d="M816 430V438M850 430V438"/><path pathLength="1" id="sad" d="M812 470Q834 450 856 470"/><path pathLength="1" id="glad" d="M808 456Q834 486 860 456"/><path pathLength="1" id="q" d="M812 330C812 296 862 296 860 330C858 352 836 350 836 370M836 384V386"/></g>`;
+$('#doodle').innerHTML = `<path id="knot" pathLength="1000" d="${knot}"/>
+<path class="ic" pathLength="1000" d="M150 500H196L206 474H262L272 500H310V590H272L262 612H190L180 590H150ZM150 530H122M122 508V566M310 545H336M336 520V572M212 474V452M256 474V452M196 452H272"/>
+<path class="ic" pathLength="1000" d="M440 545A46 46 0 1 1 440 544M440 545H556V580M524 545V572M418 545A20 20 0 1 1 418 544"/>
+<path class="ic" pathLength="1000" d="M610 620L672 446H708L770 620M690 606V576M690 552V526M690 506V484M690 468V456"/>`;
+$('#man').innerHTML = `<g id="mg"><path pathLength="1000" d="M890 440A56 56 0 1 1 889.9 439"/><path pathLength="1000" d="M834 498V640M834 640L796 740M834 640L872 740"/><path pathLength="1000" d="M834 540L782 598"/><path pathLength="1000" id="arm" d="M834 540L900 520L880 470"/><path pathLength="1000" id="eyes" d="M816 430V438M850 430V438"/><path pathLength="1000" id="sad" d="M812 470Q834 450 856 470"/><path pathLength="1000" id="glad" d="M808 456Q834 486 860 456"/><path pathLength="1000" id="q" d="M812 330C812 296 862 296 860 330C858 352 836 350 836 370M836 384V386"/></g>`;
 
 // ---------- motion world
 { let a = '', b = ''; let x = -40, h = [220, 330, 180, 410, 260, 520, 300, 200, 380, 240, 460, 280]; for (let i = 0; i < 40; i++) { const w = 90 + (i * 37) % 80; a += `<rect x="${x}" y="${1090 - h[i % 12] * 1.15}" width="${w}" height="${h[i % 12] * 1.15}"/>`; x += w + 14; } x = -40; for (let i = 0; i < 34; i++) { const w = 60 + (i * 53) % 110, k = 60 + (i * 71) % 130; b += `<rect x="${x}" y="${1090 - k}" width="${w}" height="${k}" rx="4"/>`; x += w + 90 + (i * 29) % 120; } $('#sky').innerHTML = a; $('#near').innerHTML = b; }
@@ -141,9 +141,10 @@ $('#speed').innerHTML = [...Array(16)].map((_, i) => `<i class="sp" style="top:$
 const CURVE = 'M1040 1040C880 1030 760 1000 640 900C520 800 420 830 330 720C270 646 220 590 130 560'; $('#curve').setAttribute('d', CURVE);
 $('#bars').innerHTML = [[880, 1050], [760, 1010], [640, 940], [520, 880], [400, 840], [280, 720], [160, 640]].map(([x, y], i) => `<rect class="bar" x="${x - 42}" y="${y + 40}" width="84" height="${1100 - y - 40}" rx="8" fill="${i === 6 ? '#E10600' : '#2B2B31'}"/>`).join('') + '<path d="M60 1104H980" stroke="#F1EFEC" stroke-width="6" stroke-linecap="round"/>';
 $('#nodes').innerHTML = [[640, 900, 'M-20 0Q0 -22 20 0Q0 22 -20 0ZM0 -5V5'], [330, 720, 'M0 18C-34 -6 -14 -26 0 -9C14 -26 34 -6 0 18Z'], [130, 560, 'M-20 2L-6 16L20 -14']].map(([x, y, d]) => `<g class="node" transform="translate(${x} ${y})"><g class="ni"><circle r="42" fill="#F1EFEC"/><path d="${d}" fill="none" stroke="#080708" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g>`).join('');
-$('#gauge').innerHTML = `<g transform="translate(710 480)"><circle id="blast" r="150" fill="#E10600"/><circle id="gd" r="150" fill="#141416"/><circle r="122" fill="none" stroke="#2B2B31" stroke-width="30"/><path id="ga" pathLength="1" d="M-86 86A122 122 0 1 1 86 86" fill="none" stroke="#E10600" stroke-width="30" stroke-linecap="round"/><g id="needle"><path d="M-8 0L0 -96L8 0Z" fill="#F1EFEC"/></g><circle r="15" fill="#F1EFEC"/></g>`;
+$('#gauge').innerHTML = `<g transform="translate(710 480)"><circle id="blast" r="150" fill="#E10600"/><circle id="gd" r="150" fill="#141416"/><circle r="122" fill="none" stroke="#2B2B31" stroke-width="30"/><path id="ga" pathLength="1000" d="M-86 86A122 122 0 1 1 86 86" fill="none" stroke="#E10600" stroke-width="30" stroke-linecap="round"/><g id="needle"><path d="M-8 0L0 -96L8 0Z" fill="#F1EFEC"/></g><circle r="15" fill="#F1EFEC"/></g>`;
 
 // ---------- timeline
+// gsap rounds pixels, so drawn paths use a length of 1000 rather than 1
 const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
 const rise = (sel, t, st = .1, d = .7) => tl.fromTo(sel + ' .w>span', { yPercent: 115 }, { yPercent: 0, duration: d, stagger: st }, t);
 const fall = (sel, t) => tl.to(sel + ' .w>span', { yPercent: -115, duration: .35, stagger: .04, ease: 'expo.in' }, t);
@@ -170,7 +171,7 @@ const draw = (el, t, d, red, by = [0, 0]) => {
   const gap = penAt === null ? .45 : Math.min(.22, Math.max(.04, t - penAt));
   tl.to('#pen', { x: xs[0], y: ys[0], duration: gap, ease: 'power2.inOut' }, t - gap);
   tl.set('#nib', { fill: red ? '#E10600' : '#1B1B1D' }, t - .01);
-  gsap.set(el, { strokeDasharray: 1, strokeDashoffset: 1, autoAlpha: 0 }); tl.set(el, { autoAlpha: 1 }, t);
+  gsap.set(el, { strokeDasharray: 1000, strokeDashoffset: 1000, autoAlpha: 0 }); tl.set(el, { autoAlpha: 1 }, t);
   tl.to(el, { strokeDashoffset: 0, duration: d, ease: 'none' }, t).to('#pen', { keyframes: { x: xs, y: ys, easeEach: 'none' }, duration: d, ease: 'none' }, t); penAt = t + d;
 };
 rise('#lw', 6.5);
@@ -178,11 +179,11 @@ const sk = $$('#sketch .line'), C = [0, 470];
 draw(sk[0], 6.2, 1.5, 1, C); [[1, .22], [2, .26], [3, .06], [4, .2], [5, .1], [6, .12], [7, .16], [8, .22], [9, .14], [10, .2]].reduce((t, [i, d]) => { draw(sk[i], t, d, 0, C); return t + d + .055; }, 7.78);
 fall('#lw', 9.65);
 draw('#knot', 10.15, 1.25);
-$$('#mg>path').forEach(p => gsap.set(p, { strokeDasharray: 1, strokeDashoffset: 1, autoAlpha: 0 }));
+$$('#mg>path').forEach(p => gsap.set(p, { strokeDasharray: 1000, strokeDashoffset: 1000, autoAlpha: 0 }));
 [['#mg>path:nth-child(1)', .16], ['#mg>path:nth-child(2)', .16], ['#mg>path:nth-child(3)', .06], ['#arm', .1], ['#eyes', .05], ['#sad', .06], ['#q', .12]].reduce((t, [s, d]) => { draw(s, t, d); return t + d + .045; }, 11.46);
 tl.to('#mg', { rotation: 2.5, svgOrigin: '834 740', duration: .16, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 12.15);
 { const el = $('#knot'), L = el.getTotalLength(), xs = [], ys = []; for (let i = 0; i <= 60; i++) { const p = el.getPointAtLength(L * (1 - i / 60)); xs.push(p.x); ys.push(p.y); }
-  tl.to('#knot', { strokeDashoffset: 1, duration: .62, ease: 'power2.in' }, 12.6); hide('#knot', 13.22); }
+  tl.to('#knot', { strokeDashoffset: 1000, duration: .62, ease: 'power2.in' }, 12.6); hide('#knot', 13.22); }
 $$('.ic').forEach((e, i) => draw(e, 13.3 + i * .6, .46));
 hide('#q', 13.9); hide('#sad', 14.9); draw('#glad', 14.95, .14);
 tl.to('#mg', { y: -46, duration: .2, ease: 'power2.out' }, 15.15).to('#mg', { y: 0, duration: .2, ease: 'power2.in' }, 15.35)
@@ -208,15 +209,15 @@ rise('#lm', 18.75); fall('#lm', 22.1);
 // the road bends into a chart
 gsap.set('#chart', { autoAlpha: 0 }); tl.set('#chart', { autoAlpha: 1 }, 22.45).to('#world', { yPercent: 40, autoAlpha: 0, duration: .45, ease: 'power3.in' }, 22.35);
 tl.fromTo('.bar', { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .55, stagger: .12, ease: 'back.out(1.7)' }, 22.6);
-gsap.set('#curve', { attr: { pathLength: 1 }, strokeDasharray: 1, strokeDashoffset: 1 });
-{ const p = $('#curve'); p.removeAttribute('pathLength'); const L = p.getTotalLength(); p.setAttribute('pathLength', 1); const xs = [], ys = [], rs = [], n = 48;
+gsap.set('#curve', { attr: { pathLength: 1000 }, strokeDasharray: 1000, strokeDashoffset: 1000 });
+{ const p = $('#curve'); p.removeAttribute('pathLength'); const L = p.getTotalLength(); p.setAttribute('pathLength', 1000); const xs = [], ys = [], rs = [], n = 48;
   for (let i = 0; i <= n; i++) { const a = p.getPointAtLength(L * i / n), b = p.getPointAtLength(Math.min(L, L * i / n + 14)), c = p.getPointAtLength(Math.max(0, L * i / n - 14)); xs.push(a.x - 540); ys.push(a.y - 6 - 1075); rs.push(Math.atan2(c.y - b.y, c.x - b.x) * 57.3); }
   tl.to('#fcar', { x: xs[0], y: ys[0], scale: .3, duration: .6, ease: 'expo.inOut' }, 22.35)
     .to('#fcar', { keyframes: { x: xs, y: ys, rotation: rs, easeEach: 'none' }, duration: 3.5, ease: 'power1.inOut' }, 23)
     .to('#curve', { strokeDashoffset: 0, duration: 3.5, ease: 'power1.inOut' }, 23); }
 tl.fromTo('.ni', { scale: 0 }, { scale: 1, duration: .5, stagger: .85, ease: 'back.out(2.4)' }, 24.75);
 tl.fromTo('#gauge', { scale: 0, svgOrigin: '710 480' }, { scale: 1, svgOrigin: '710 480', duration: .6, ease: 'back.out(1.6)' }, 23.1);
-gsap.set('#ga', { strokeDasharray: '1 2', strokeDashoffset: 1 }); tl.to('#ga', { strokeDashoffset: 0, duration: 2.9, ease: 'power2.inOut' }, 23.6).fromTo('#needle', { rotation: -135, svgOrigin: '0 0' }, { rotation: 135, svgOrigin: '0 0', duration: 2.9, ease: 'power2.inOut' }, 23.6);
+gsap.set('#ga', { strokeDasharray: '1000 2000', strokeDashoffset: 1000 }); tl.to('#ga', { strokeDashoffset: 0, duration: 2.9, ease: 'power2.inOut' }, 23.6).fromTo('#needle', { rotation: -135, svgOrigin: '0 0' }, { rotation: 135, svgOrigin: '0 0', duration: 2.9, ease: 'power2.inOut' }, 23.6);
 tl.to('#fcar', { x: -1000, duration: .3, ease: 'power3.in' }, 26.75).to('#gd', { attr: { r: 0 }, duration: .25, ease: 'power3.in' }, 26.95).to('#blast', { attr: { r: 1700 }, duration: .45, ease: 'power3.in' }, 27.05);
 // three words, each behaves like what it says
 gsap.set(['#p1', '#p2', '#p3'], { autoAlpha: 0 });
@@ -234,7 +235,7 @@ rise('#l3', 34.0); fall('#l3', 36.2);
 // 47 · reveal
 const L = $$('#li img');
 tl.fromTo('#rcar', { scale: 1.16, transformOrigin: '45% 58%' }, { scale: 1, transformOrigin: '45% 58%', duration: 4.3, ease: 'power2.out' }, 46.95);
-gsap.set('#runner', { strokeDasharray: '.2 2', strokeDashoffset: .2 }); tl.to('#runner', { strokeDashoffset: -1.02, duration: 2.1, ease: 'power1.inOut' }, 47.1); hide('#runner', 49.3);
+gsap.set('#runner', { strokeDasharray: '200 2000', strokeDashoffset: 200 }); tl.to('#runner', { strokeDashoffset: -1020, duration: 2.1, ease: 'power1.inOut' }, 47.1); hide('#runner', 49.3);
 for (let i = 8; i > 0; i--) tl.to(L[i], { opacity: 1, duration: .3, ease: 'sine.out' }, 47.2 + (8 - i) * .24).to(L[i], { opacity: .45, duration: .38, ease: 'sine.in' }, 47.5 + (8 - i) * .24);
 tl.to(L, { opacity: 1, duration: .1, ease: 'none', overwrite: false }, 49.62).fromTo('#li', { filter: 'brightness(1)' }, { filter: 'brightness(1.9)', duration: .08, ease: 'none' }, 49.62).to('#li', { filter: 'brightness(1.25)', duration: .9 }, 49.7);
 tl.to('.flare', { opacity: 1, duration: .06, ease: 'none' }, 49.4).to('.flare', { opacity: .25, duration: .08, ease: 'none' }, 49.47).to('.flare', { opacity: 1, duration: .07, ease: 'none' }, 49.57).to('.flare', { opacity: .62, duration: 1.2 }, 49.7);
@@ -248,7 +249,7 @@ rise('#tt', 53.3, .09);
 tl.set('#down', { opacity: 1 }, 54.6).to(['#r1', '#r2', '#r3'], { clipPath: 'inset(0 50% 0 50%)', duration: .42, ease: 'expo.in', stagger: .04 }, 54.6).to('#tt', { autoAlpha: 0, duration: .1 }, 54.85).to('#down', { scaleY: 0, transformOrigin: '50% 34%', duration: .25, ease: 'expo.in' }, 55.0);
 
 // 55 · the ask
-gsap.set(['#logo path', '#bo'], { strokeDasharray: 1, strokeDashoffset: 1 });
+gsap.set(['#logo path', '#bo'], { strokeDasharray: 1000, strokeDashoffset: 1000 });
 tl.to('#logo path', { strokeDashoffset: 0, duration: .75, stagger: .13, ease: 'power3.inOut' }, 55.1).to('#logo', { stroke: '#D8B26A', duration: .5, ease: 'none' }, 56.35)
   .to('#bo', { strokeDashoffset: 0, duration: .8, ease: 'power2.inOut' }, 56.45).fromTo('#bf', { scaleX: 0, transformOrigin: '100% 50%', opacity: 0 }, { scaleX: 1, opacity: 1, duration: .35 }, 57.15)
   .fromTo('#cta', { autoAlpha: 0 }, { autoAlpha: 1, duration: .25 }, 57.2).fromTo('#num', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: .5 }, 57.35)
