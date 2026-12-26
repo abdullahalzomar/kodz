@@ -29,11 +29,20 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--g)}
 .t{position:absolute;left:0;width:1080px;text-align:center;direction:rtl;font-weight:800;line-height:1.4;white-space:nowrap}
 .cap{position:absolute;left:0;width:1080px;top:1480px;text-align:center;direction:rtl;font-weight:700;font-size:56px;line-height:1.5;visibility:hidden}
 .cap b{font-weight:700;background:var(--g);padding:6px 28px 14px}
-#ask{position:absolute;left:90px;width:900px;top:640px;background:var(--p);border-radius:48px;padding:56px 56px 164px;direction:rtl}
-#ask p{font-weight:800;font-size:132px;line-height:1.35;white-space:nowrap}#ask span{display:inline-block;margin-left:.22em}
-#ask small{display:block;font-weight:500;font-size:40px;line-height:1.7;color:var(--m);margin-top:20px}
-#crt{position:absolute;right:56px;top:86px;width:8px;height:124px;background:var(--a)}
-#send{position:absolute;left:48px;bottom:44px;width:100px;height:100px;border-radius:50%;background:var(--a)}
+.cl{fill:#D97757;overflow:visible}
+#same .cl{width:132px;height:132px;flex:none}#same div{display:flex;align-items:center;justify-content:center;gap:32px}
+.lt{background:#FAF9F5!important;color:#141413}.ip.lt .clk{color:#141413}.ip.lt .home{background:#141413}.ip.lt .bat{border-color:#8b8a84}.ip.lt .bat:after{background:#141413}
+.hd{position:absolute;left:0;width:1080px;top:196px;text-align:center;font-weight:500;font-size:54px;line-height:1.4;direction:ltr}
+.ic{position:absolute;top:200px;width:70px;height:70px;fill:none;stroke:#141413;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+#hi{position:absolute;left:0;width:1080px;top:800px;text-align:center;direction:rtl;font-weight:500;font-size:80px;line-height:1.5}#hi svg{display:block;width:210px;height:210px;margin:0 auto 50px}
+#cmp{position:absolute;left:40px;width:1000px;bottom:96px;height:660px;background:#fff;border:3px solid #dedbd0;border-radius:72px;padding:44px 56px;direction:rtl}
+#ty p{font-weight:700;font-size:124px;line-height:1.4;white-space:nowrap}#ty span{display:inline-block;margin-left:.22em}#ty small,#bub small{display:block;font-weight:400;font-size:50px;line-height:1.6;color:#5e5c55}
+#hint{position:absolute;right:56px;top:56px;font-weight:400;font-size:66px;color:#9a978d}
+#crt{position:absolute;right:52px;top:62px;width:7px;height:104px;background:#D97757}
+#send{position:absolute;left:44px;bottom:40px;width:120px;height:120px;border-radius:36px;background:#D97757}
+#plus{position:absolute;right:52px;bottom:62px;top:auto}
+#bub{position:absolute;right:48px;top:350px;width:900px;background:#EEEBE1;border-radius:56px;padding:40px 52px 48px;direction:rtl}#bub p{font-weight:700;font-size:92px;line-height:1.45}
+#th{position:absolute;right:64px;top:850px;width:130px;height:130px}
 #grid{position:absolute;left:0;top:0;transform-origin:0 0}#grid img{position:absolute}
 .ring{position:absolute;left:0;top:0;width:1080px;height:1920px;fill:none;stroke:var(--a);stroke-width:14;stroke-linecap:round}
 .ring path{stroke-dasharray:1000}
@@ -59,19 +68,23 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--g)}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="34.5" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="36.25" data-width="1080" data-height="1920">
   <div class="s" id="s1">
-    <div class="t" id="same" style="top:300px;font-size:132px">نفس الأداة</div>
-    <div class="ip" id="b"><div class="v"><video id="vb" src="assets/film.mp4" muted playsinline data-start="0" data-duration="5" data-track-index="2"></video></div><u class="isl"></u><u class="clk">9:41</u><u class="bat"></u><u class="home"></u><u class="k" style="left:-60px;top:480px;height:90px"></u><u class="k" style="left:-60px;top:660px;height:170px"></u><u class="k" style="left:-60px;top:870px;height:170px"></u><u class="k" style="right:-60px;top:720px;height:270px"></u></div>
-    <div class="ip" id="a"><div class="v"><video id="va" src="assets/p1.mp4" muted playsinline data-start="0" data-duration="4" data-track-index="1"></video></div><u class="isl"></u><u class="clk">9:41</u><u class="bat"></u><u class="home"></u><u class="k" style="left:-60px;top:480px;height:90px"></u><u class="k" style="left:-60px;top:660px;height:170px"></u><u class="k" style="left:-60px;top:870px;height:170px"></u><u class="k" style="right:-60px;top:720px;height:270px"></u></div>
+    <div class="t" id="same" style="top:170px;font-size:100px">نفس الأداة: كلاود<div style="direction:ltr;font-size:124px;line-height:1.35;margin-top:14px"><svg id="sl" class="cl" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span>Claude</span></div></div>
+    <div class="ip" id="b"><div class="v"><video id="vb" src="assets/film.mp4" muted playsinline data-start="0" data-duration="5.4" data-track-index="2"></video></div><u class="isl"></u><u class="clk">9:41</u><u class="bat"></u><u class="home"></u><u class="k" style="left:-60px;top:480px;height:90px"></u><u class="k" style="left:-60px;top:660px;height:170px"></u><u class="k" style="left:-60px;top:870px;height:170px"></u><u class="k" style="right:-60px;top:720px;height:270px"></u></div>
+    <div class="ip" id="a"><div class="v"><video id="va" src="assets/p1.mp4" muted playsinline data-start="0" data-duration="4.5" data-track-index="1"></video></div><u class="isl"></u><u class="clk">9:41</u><u class="bat"></u><u class="home"></u><u class="k" style="left:-60px;top:480px;height:90px"></u><u class="k" style="left:-60px;top:660px;height:170px"></u><u class="k" style="left:-60px;top:870px;height:170px"></u><u class="k" style="right:-60px;top:720px;height:270px"></u></div>
   </div>
   <div class="s" id="s2">
-    <div class="t" id="full" style="top:540px;font-size:50px;font-weight:500;color:var(--m)">الطلب كامل</div>
-    <div id="ask"><p><span>سوّ</span><span>لي</span><span>إعلان</span></p><b id="crt"></b><small>لخدمة تصميم الفيديوهات. ملف HTML واحد متحرك، عمودي 1080x1920. اطبع الكود فقط.</small><svg id="send" viewBox="0 0 92 92" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M46 66V27M29 43L46 26L63 43"/></svg></div>
+    <div class="ip lt" id="chat"><div class="hd">Claude</div><svg class="ic" style="left:64px" viewBox="0 0 70 70"><path d="M8 20H62M8 48H42"/></svg><svg class="ic" style="right:64px" viewBox="0 0 70 70"><path d="M35 9V61M9 35H61"/></svg>
+      <div id="hi"><svg id="hs" class="cl" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>وش نسوي اليوم؟</div>
+      <div id="bub"><p>سوّ لي إعلان</p><small>لخدمة تصميم الفيديوهات. ملف HTML واحد متحرك، عمودي 1080x1920. اطبع الكود فقط.</small></div><svg id="th" class="cl" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>
+      <div id="cmp"><div id="hint">اكتب لكلاود…</div><b id="crt"></b><div id="ty"><p><span>سوّ</span><span>لي</span><span>إعلان</span></p><small>لخدمة تصميم الفيديوهات. ملف HTML واحد متحرك، عمودي 1080x1920. اطبع الكود فقط.</small></div>
+        <svg class="ic" id="plus" viewBox="0 0 70 70"><path d="M35 9V61M9 35H61"/></svg><svg id="send" viewBox="0 0 92 92" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M46 66V27M29 43L46 26L63 43"/></svg></div>
+      <u class="isl"></u><u class="clk">9:41</u><u class="bat"></u><u class="home"></u><u class="k" style="left:-60px;top:480px;height:90px"></u><u class="k" style="left:-60px;top:660px;height:170px"></u><u class="k" style="left:-60px;top:870px;height:170px"></u><u class="k" style="right:-60px;top:720px;height:270px"></u></div>
   </div>
   <div class="s" id="s3">
     <div id="grid"></div>
-    <div class="ip" id="c"><div class="v"><video id="vc" src="assets/p2.mp4" muted playsinline data-start="8.3" data-duration="4.65" data-track-index="3"></video></div><u class="isl"></u><u class="clk">9:41</u><u class="bat"></u><u class="home"></u><u class="k" style="left:-60px;top:480px;height:90px"></u><u class="k" style="left:-60px;top:660px;height:170px"></u><u class="k" style="left:-60px;top:870px;height:170px"></u><u class="k" style="right:-60px;top:720px;height:270px"></u></div>
+    <div class="ip" id="c"><div class="v"><video id="vc" src="assets/p2.mp4" muted playsinline data-start="10.05" data-duration="4.65" data-track-index="3"></video></div><u class="isl"></u><u class="clk">9:41</u><u class="bat"></u><u class="home"></u><u class="k" style="left:-60px;top:480px;height:90px"></u><u class="k" style="left:-60px;top:660px;height:170px"></u><u class="k" style="left:-60px;top:870px;height:170px"></u><u class="k" style="right:-60px;top:720px;height:270px"></u></div>
     <div id="foot" style="position:absolute;left:0;top:1196px;width:1080px;height:724px;background:#17130f;opacity:0"></div>
     <svg class="ring" viewBox="0 0 1080 1920"><path pathLength="1000" id="r1"/></svg>
   </div>
@@ -79,12 +92,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--g)}
     <div style="position:absolute;left:0;top:1690px;width:1080px;height:230px;background:#17130f"></div>
     <svg class="ring" viewBox="0 0 1080 1920"><path pathLength="1000" id="r2"/></svg></div>
   <div class="s" id="s5">
-    <div class="v" id="d" style="opacity:.45"><video id="vd" src="assets/build.mp4" muted playsinline data-start="13.9" data-duration="2.9" data-track-index="4"></video></div>
+    <div class="v" id="d" style="opacity:.45"><video id="vd" src="assets/build.mp4" muted playsinline data-start="15.65" data-duration="2.9" data-track-index="4"></video></div>
     <div id="notes"><div class="n">ابغى هوك يجذب المشاهد</div><div class="n">تعطي كل ستايل حقه</div><div class="n">لاتستخدم بلندر</div><div class="n l">لو تخلي التعليق الصوتي ينطقها افضل</div></div>
   </div>
   <div class="s" id="s6"><div class="t" id="q" style="top:785px;font-size:150px">وش الفرق؟</div><div id="ln" style="position:absolute;left:140px;top:1050px;width:800px;height:12px;background:var(--a);transform-origin:100% 50%"></div></div>
   <div class="s" id="s7"><div class="h"><i>1</i><span>فكرة وحدة</span></div>
-    <div class="ip" id="k1"><div class="v"><video id="vi" src="assets/idea.mp4" muted playsinline data-start="17.9" data-duration="3" data-track-index="5"></video></div><u class="isl"></u><u class="clk">9:41</u><u class="bat"></u><u class="home"></u><u class="k" style="left:-60px;top:480px;height:90px"></u><u class="k" style="left:-60px;top:660px;height:170px"></u><u class="k" style="left:-60px;top:870px;height:170px"></u><u class="k" style="right:-60px;top:720px;height:270px"></u></div></div>
+    <div class="ip" id="k1"><div class="v"><video id="vi" src="assets/idea.mp4" muted playsinline data-start="19.65" data-duration="3" data-track-index="5"></video></div><u class="isl"></u><u class="clk">9:41</u><u class="bat"></u><u class="home"></u><u class="k" style="left:-60px;top:480px;height:90px"></u><u class="k" style="left:-60px;top:660px;height:170px"></u><u class="k" style="left:-60px;top:870px;height:170px"></u><u class="k" style="right:-60px;top:720px;height:270px"></u></div></div>
   <div class="s" id="s8"><div class="h"><i>2</i><span>هوك</span></div>
     <div id="fw"><div class="ip" id="feed"><div class="v"><div id="col"></div><div class="tick" style="left:710px"></div><div class="tick" style="left:400px"></div><div class="tick" style="left:90px"></div></div><u class="isl"></u><u class="clk">9:41</u><u class="bat"></u><u class="home"></u><u class="k" style="left:-60px;top:480px;height:90px"></u><u class="k" style="left:-60px;top:660px;height:170px"></u><u class="k" style="left:-60px;top:870px;height:170px"></u><u class="k" style="right:-60px;top:720px;height:270px"></u></div></div></div>
   <div class="s" id="s9"><div class="h"><i>3</i><span>طلب واحد</span></div><div class="btn x" style="left:300px;top:650px">تابعنا</div><div class="btn x" style="left:740px;top:640px">حمّل التطبيق</div><div class="btn x" style="left:330px;top:800px">زر موقعنا</div><div class="btn x" style="left:770px;top:810px">اتصل الآن</div><div class="btn x" style="left:310px;top:960px">اضغط هنا</div><div class="btn x" style="left:750px;top:980px">شارك الفيديو</div><div class="btn x" style="left:330px;top:1120px">اشترك</div><div class="btn x" style="left:740px;top:1140px">احجز موعدك</div>
@@ -98,14 +111,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--g)}
   <div class="cap" id="c1"><b>مرتّب، بس ينفع لأي أحد.</b></div>
   <div class="cap" id="c2"><b>حتى الاسم، فاضي.</b></div>
   <div class="cap" id="c3"><b>والثاني، كان معه مخرج.</b></div>
-  <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="34.5" data-track-index="9"></audio>
+  <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="36.25" data-track-index="9"></audio>
 </div>
 <script>
 const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)], tl = gsap.timeline({ paused: true });
-const ft = (t, e, a, b, d, ease = 'expo.out') => tl.fromTo(e, a, { ...b, duration: d, ease, immediateRender: false }, t);
+const ft = (t, e, a, b, d, ease = 'expo.out') => on_.fromTo(e, a, { ...b, duration: d, ease, immediateRender: false }, t);
 for (let r = -1; r < 2; r++) for (let c = -1; c < 2; c++) if (r || c) $('#grid').insertAdjacentHTML('beforeend', `<div class="ip" style="left:${c * 1260}px;top:${r * 2560}px"><div class="v"><img src="assets/grid.jpg"></div>${$('#a').innerHTML.split('</div>').pop()}</div>`);
 for (let i = 0; i < 9; i++) $('#col').insertAdjacentHTML('beforeend', i ? `<div class="post${i % 2 ? ' b' : ''}"></div>` : '<div class="post"><div class="v"><img src="assets/last.jpg"></div></div>');
-$('#col').insertAdjacentHTML('beforeend', '<div class="post" style="background:#000;border:0"><div class="v"><video id="vh" src="assets/hook.mp4" muted playsinline data-start="21" data-duration="3.6" data-track-index="6"></video></div></div>');
+$('#col').insertAdjacentHTML('beforeend', '<div class="post" style="background:#000;border:0"><div class="v"><video id="vh" src="assets/hook.mp4" muted playsinline data-start="22.75" data-duration="3.6" data-track-index="6"></video></div></div>');
 // a hand-drawn loop round a point, a little open where it closes
 const loop = (id, x, y, rx, ry) => $(id).setAttribute('d', [...Array(49)].map((_, i) => { const a = -.9 - i / 48 * 6.65, k = 1 + .07 * i / 48; return `${i ? 'L' : 'M'}${(x + rx * k * Math.cos(a)).toFixed(1)} ${(y + ry * k * Math.sin(a)).toFixed(1)}`; }).join(''));
 loop('#r1', 540, 880, 455, 125); loop('#r2', 540, 880, 455, 95);
@@ -114,51 +127,57 @@ loop('#r1', 540, 880, 455, 125); loop('#r2', 540, 880, 455, 95);
 const ip = (s, x = 540, y = 960) => ({ x: x - 540 * s, y: y - 1170 * s, scale: s });
 gsap.set('.cap', { autoAlpha: 0 }); gsap.set(['#k1', '#feed'], ip(.42, 540, 1010));
 const cuts = [0, 5, 8.3, 12.95, 13.9, 16.8, 17.9, 20.85, 24.6, 27.9, 30.9];
-cuts.forEach((t, i) => { tl.set('#s' + (i + 1), { visibility: 'visible' }, t); if (i < 10) tl.set('#s' + (i + 1), { visibility: 'hidden' }, cuts[i + 1]); });
-const cap = (id, a, b) => { ft(a, id, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0 }, .22, 'power3.out'); tl.to(id, { autoAlpha: 0, duration: .12 }, b); };
+const late = gsap.timeline(); let on_ = late; // the film after the chat, written in its own time and placed 1.75s later
+cuts.forEach((t, i) => { if (i > 1) late.set('#s' + (i + 1), { visibility: 'visible' }, t); if (i > 1 && i < 10) late.set('#s' + (i + 1), { visibility: 'hidden' }, cuts[i + 1]); });
+tl.set('#s1', { visibility: 'visible' }, 0).set('#s1', { visibility: 'hidden' }, 5.35).set('#s2', { visibility: 'visible' }, 5.35).set('#s2', { visibility: 'hidden' }, 10.05);
+const cap = (id, a, b) => { ft(a, id, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0 }, .22, 'power3.out'); late.to(id, { autoAlpha: 0, duration: .12 }, b); };
 cap('#c1', 8.65, 11.2); cap('#c2', 11.75, 12.83); cap('#c3', 14, 16.3);
 
-// hook. the right card grows to the full frame while the left one leaves; later the left one comes back and pushes it out
-gsap.set('#a', ip(.39, 795, 1050)); gsap.set('#b', ip(.39, 285, 1050));
-tl.to('#b', { x: -560, duration: .34, ease: 'power3.in' }, 1.85).to('#same', { y: -700, duration: .34, ease: 'power3.in' }, 1.85)
-  .to('#a', { x: 0, y: -210, scale: 1, duration: .5, ease: 'expo.inOut' }, 2)
-  .set('#b', { x: -1180, y: -210, scale: 1 }, 2.7).to('#b', { x: 0, duration: .45, ease: 'expo.inOut' }, 3.28).to('#a', { x: 1180, duration: .45, ease: 'expo.inOut' }, 3.28);
-// the whole prompt
-ft(5, '#ask', { y: 1300 }, { y: 0 }, .5); ft(5.25, '#full', { opacity: 0 }, { opacity: 1 }, .3); gsap.set(['#full', '#ask small', '#ask span'], { opacity: 0 });
-[6.85, 7.05, 7.22].forEach((t, i) => ft(t, $('#ask p').children[i], { opacity: 0, y: 40 }, { opacity: 1, y: 0 }, .22, 'back.out(2)'));
-[[5.6, 0], [6, 1], [6.4, 0], [6.65, 1], [6.85, 0]].forEach(([t, o]) => tl.set('#crt', { opacity: o }, t));
-ft(5.4, '#ask small', { opacity: 0 }, { opacity: 1 }, .25);
-tl.to('#send', { scale: .78, transformOrigin: '50% 50%', duration: .08, yoyo: true, repeat: 1 }, 7.88).to('#ask', { y: -1500, duration: .26, ease: 'power3.in' }, 8.04).to('#full', { y: -1400, duration: .26, ease: 'power3.in' }, 8.04);
+// hook. the right phone grows to the full frame while the left one leaves; later the left one comes back and pushes it out
+gsap.set('#a', ip(.39, 795, 1100)); gsap.set('#b', ip(.39, 285, 1100)); on_ = tl;
+tl.to('#sl', { rotation: 180, scale: 1.25, transformOrigin: '50% 50%', duration: .3, ease: 'back.out(2)' }, 1.35).to('#sl', { scale: 1, duration: .25 }, 1.68)
+  .to('#b', { x: -560, duration: .34, ease: 'power3.in' }, 2.1).to('#same', { y: -800, duration: .34, ease: 'power3.in' }, 2.1)
+  .to('#a', { x: 0, y: -210, scale: 1, duration: .5, ease: 'expo.inOut' }, 2.25)
+  .set('#b', { x: -1180, y: -210, scale: 1 }, 3).to('#b', { x: 0, duration: .45, ease: 'expo.inOut' }, 3.82).to('#a', { x: 1180, duration: .45, ease: 'expo.inOut' }, 3.82);
+// the chat: the prompt as it was sent, typed, sent, thinking
+const C = ip(.72, 540, 960); gsap.set('#chat', { ...C, y: 2100 }); gsap.set(['#ty span', '#ty small', '#bub', '#th'], { opacity: 0 });
+ft(5.35, '#chat', { y: 2100 }, { y: C.y }, .5); ft(5.5, '#hs', { rotation: -120, scale: 0, transformOrigin: '50% 50%' }, { rotation: 0, scale: 1 }, .6, 'back.out(1.6)');
+[[6.3, 0], [6.7, 1], [7.1, 0], [7.5, 1], [7.95, 0]].forEach(([t, o]) => tl.set('#crt', { opacity: o }, t)); tl.set('#hint', { opacity: 0 }, 7.9);
+[7.95, 8.19, 8.55].forEach((t, i) => ft(t, $('#ty p').children[i], { opacity: 0, y: 40 }, { opacity: 1, y: 0 }, .2, 'back.out(2)')); ft(8.85, '#ty small', { opacity: 0 }, { opacity: 1 }, .2);
+tl.to('#send', { scale: .78, transformOrigin: '50% 50%', duration: .08, yoyo: true, repeat: 1 }, 9.3).to(['#ty', '#hi'], { opacity: 0, duration: .1 }, 9.4).to('#hint', { opacity: 1, duration: .1 }, 9.5);
+ft(9.42, '#bub', { opacity: 0, y: 900 }, { opacity: 1, y: 0 }, .35); ft(9.62, '#th', { opacity: 0, rotation: 0, scale: .5, transformOrigin: '50% 50%' }, { opacity: 1, rotation: 200, scale: 1 }, .43, 'power2.out');
+on_ = late;
 // tidy; the same ad for anyone; then straight into the empty name
 const on = (px, py, s) => ({ x: 540 - px * s, y: 880 - (py + 210) * s, scale: s });
 const A = ip(.5, 540, 810), B = ip(.172, 540, 800), Z = on(846, 1782, 2.35);
-gsap.set('#c', { ...A, y: 2000 }); gsap.set('#grid', { ...A, opacity: 0 });
-ft(8.3, '#c', { y: 2000 }, { y: A.y }, .4); tl.to('#grid', { opacity: 1, duration: .2, ease: 'none' }, 9.82).to('#foot', { opacity: 1, duration: .15, ease: 'none' }, 11.6);
-tl.to(['#c', '#grid'], { ...B, duration: .6, ease: 'expo.inOut' }, 9.65).to(['#c', '#grid'], { ...Z, duration: .6, ease: 'expo.inOut' }, 11.2).set('#grid', { opacity: 0 }, 11.8);
+gsap.set('#c', C); gsap.set('#grid', { ...A, opacity: 0 });
+ft(8.3, '#c', C, A, .5, 'expo.inOut'); late.to('#grid', { opacity: 1, duration: .2, ease: 'none' }, 9.82).to('#foot', { opacity: 1, duration: .15, ease: 'none' }, 11.6);
+late.to(['#c', '#grid'], { ...B, duration: .6, ease: 'expo.inOut' }, 9.65).to(['#c', '#grid'], { ...Z, duration: .6, ease: 'expo.inOut' }, 11.2).set('#grid', { opacity: 0 }, 11.8);
 ft(11.9, '#r1', { strokeDashoffset: 1000 }, { strokeDashoffset: 0 }, .45, 'power2.inOut'); gsap.set(['#r1', '#r2'], { strokeDashoffset: 1000 });
 ft(12.95, '#ph', on(540, 1204, 1.24), on(540, 1204, 1.15), .9); ft(13.05, '#r2', { strokeDashoffset: 1000 }, { strokeDashoffset: 0 }, .4, 'power2.inOut');
 // the director's notes
 gsap.set('.n', { scale: 0 }); all('.n').forEach((e, i) => ft(14 + i * .5, e, { scale: 0 }, { scale: 1 }, .34, 'back.out(1.6)'));
-tl.to('#notes', { y: -1500, duration: .34, ease: 'power3.in' }, 16.42).to('#d', { opacity: 0, duration: .3 }, 16.45);
-ft(16.8, '#q', { y: 500 }, { y: 0 }, .35); gsap.set('#ln', { scaleX: 0 }); ft(17.12, '#ln', { scaleX: 0 }, { scaleX: 1 }, .35, 'expo.inOut'); tl.to(['#q', '#ln'], { y: -1300, duration: .26, ease: 'power3.in' }, 17.63);
+late.to('#notes', { y: -1500, duration: .34, ease: 'power3.in' }, 16.42).to('#d', { opacity: 0, duration: .3 }, 16.45);
+ft(16.8, '#q', { y: 500 }, { y: 0 }, .35); gsap.set('#ln', { scaleX: 0 }); ft(17.12, '#ln', { scaleX: 0 }, { scaleX: 1 }, .35, 'expo.inOut'); late.to(['#q', '#ln'], { y: -1300, duration: .26, ease: 'power3.in' }, 17.63);
 // three answers. the card never leaves its place between the first and the second
 ['#s7', '#s8', '#s9'].forEach((s, i) => { ft(cuts[6 + i], s + ' .h i', { scale: 0 }, { scale: 1 }, .35, 'back.out(1.8)'); ft(cuts[6 + i], s + ' .h span', { opacity: 0, y: 40 }, { opacity: 1, y: 0 }, .3); });
 ft(17.9, '#k1', { y: 2000 }, { y: 1010 - 1170 * .42 }, .45);
-ft(20.85, '#col', { y: 0 }, { y: -1920 * 9 }, .95, 'power1.in'); tl.to('#fw', { scale: 1.04, transformOrigin: '540px 1010px', duration: .1, yoyo: true, repeat: 1, ease: 'power2.out' }, 21.8);
+ft(20.85, '#col', { y: 0 }, { y: -1920 * 9 }, .95, 'power1.in'); late.to('#fw', { scale: 1.04, transformOrigin: '540px 1010px', duration: .1, yoyo: true, repeat: 1, ease: 'power2.out' }, 21.8);
 gsap.set('.tick', { scaleX: 0 }); all('.tick').forEach((e, i) => ft(22.5 + i * .5, e, { scaleX: 0 }, { scaleX: 1 }, .45, 'none'));
-tl.to('#fw', { y: 1700, duration: .28, ease: 'power3.in' }, 24.32).to('#s8 .h', { opacity: 0, duration: .12 }, 24.48);
+late.to('#fw', { y: 1700, duration: .28, ease: 'power3.in' }, 24.32).to('#s8 .h', { opacity: 0, duration: .12 }, 24.48);
 // eight requests, then one
 gsap.set('.x', { xPercent: -50, scale: 0 }); gsap.set('#one', { scale: 0 });
-all('.x').forEach((e, i) => { ft(24.6 + i * .04, e, { scale: 0, rotation: (i % 3 - 1) * 5 }, { scale: 1 }, .16, 'back.out(2)'); tl.to(e, { x: (i % 2 ? 1 : -1) * 900, rotation: (i % 2 ? 1 : -1) * 30, duration: .3, ease: 'power3.in' }, 25.08 + (i >> 1) * .03); });
-ft(25.42, '#one', { scale: 0 }, { scale: 1 }, .45, 'back.out(1.7)'); tl.to('#one', { scale: 1.08, duration: .16, yoyo: true, repeat: 1, ease: 'power2.out' }, 26.2).to('#one', { scale: .92, duration: .1, yoyo: true, repeat: 1 }, 26.95).to('#one', { scale: 0, duration: .24, ease: 'power3.in' }, 27.62).to('#s9 .h', { opacity: 0, duration: .15 }, 27.7);
+all('.x').forEach((e, i) => { ft(24.6 + i * .04, e, { scale: 0, rotation: (i % 3 - 1) * 5 }, { scale: 1 }, .16, 'back.out(2)'); late.to(e, { x: (i % 2 ? 1 : -1) * 900, rotation: (i % 2 ? 1 : -1) * 30, duration: .3, ease: 'power3.in' }, 25.08 + (i >> 1) * .03); });
+ft(25.42, '#one', { scale: 0 }, { scale: 1 }, .45, 'back.out(1.7)'); late.to('#one', { scale: 1.08, duration: .16, yoyo: true, repeat: 1, ease: 'power2.out' }, 26.2).to('#one', { scale: .92, duration: .1, yoyo: true, repeat: 1 }, 26.95).to('#one', { scale: 0, duration: .24, ease: 'power3.in' }, 27.62).to('#s9 .h', { opacity: 0, duration: .15 }, 27.7);
 // check yours
 ft(27.9, '#chk', { opacity: 0, y: 60 }, { opacity: 1, y: 0 }, .35); gsap.set('.row', { opacity: 0 }); all('.row').forEach((e, i) => ft(28 + i * .1, e, { opacity: 0, y: 60 }, { opacity: 1, y: 0 }, .35)); gsap.set('.ck', { strokeDashoffset: 1000 });
 all('.ck').forEach((e, i) => ft(28.75 + i * .4, e, { strokeDashoffset: 1000 }, { strokeDashoffset: 0 }, .25, 'power2.out'));
-tl.to('#miss', { color: '#FF2A22', duration: .1 }, 29.75).to('#box', { stroke: '#FF2A22', duration: .1 }, 29.75).to('#miss', { x: -14, duration: .06, yoyo: true, repeat: 7, ease: 'sine.inOut' }, 29.75);
-tl.to(['#chk', '.row'], { y: -1500, duration: .3, ease: 'power3.in' }, 30.58);
+late.to('#miss', { color: '#FF2A22', duration: .1 }, 29.75).to('#box', { stroke: '#FF2A22', duration: .1 }, 29.75).to('#miss', { x: -14, duration: .06, yoyo: true, repeat: 7, ease: 'sine.inOut' }, 29.75);
+late.to(['#chk', '.row'], { y: -1500, duration: .3, ease: 'power3.in' }, 30.58);
 gsap.set('#logo path', { strokeDashoffset: 1000 }); gsap.set('#cta', { scale: 0 }); gsap.set('#num', { opacity: 0 });
-all('#logo path').forEach((e, i) => ft(30.9 + i * .09, e, { strokeDashoffset: 1000 }, { strokeDashoffset: 0 }, .55, 'power3.inOut')); tl.to('#logo', { stroke: '#D8B26A', duration: .4 }, 32);
-ft(31.5, '#cta', { scale: 0 }, { scale: 1 }, .45, 'back.out(1.6)'); ft(31.85, '#num', { opacity: 0, y: 30 }, { opacity: 1, y: 0 }, .35); tl.to('#cta', { scale: 1.05, duration: .18, yoyo: true, repeat: 1 }, 33);
+all('#logo path').forEach((e, i) => ft(30.9 + i * .09, e, { strokeDashoffset: 1000 }, { strokeDashoffset: 0 }, .55, 'power3.inOut')); late.to('#logo', { stroke: '#D8B26A', duration: .4 }, 32);
+ft(31.5, '#cta', { scale: 0 }, { scale: 1 }, .45, 'back.out(1.6)'); ft(31.85, '#num', { opacity: 0, y: 30 }, { opacity: 1, y: 0 }, .35); late.to('#cta', { scale: 1.05, duration: .18, yoyo: true, repeat: 1 }, 33);
+tl.add(late, 1.75);
 window.__timelines = window.__timelines || {};
 window.__timelines.main = tl;
 </script>
