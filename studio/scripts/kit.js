@@ -1,6 +1,7 @@
-// A small film renderer on three.js. A film gives { scene, set(t), cam(t) -> { p, g, roll, lens, focus, ap }, bloom, fade(t) }.
+// A small film renderer on three.js. A film gives { scene, set(t), cam(t) -> { p, g, roll, lens, focus, ap }, bloom, fade(t), tilt? }: tilt blurs the top and bottom of the picture, like a photographed miniature; keep = [x, y, half width, half height] stays sharp.
 // Every frame averages several passes at slightly different moments, lens positions and light positions: motion blur, depth of field, soft shadows and clean edges.
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), pi = Math.PI, { sin, cos, max, min, exp, abs } = Math;
 const cl = (x, a = 0, b = 1) => max(a, min(b, x)), mix = (a, b, t) => a + (b - a) * t, smooth = x => (x = cl(x)) * x * (3 - 2 * x);
@@ -40,17 +41,17 @@ function gear(r, teeth, h, m, holes = 5) {
 const pipe = (pts, r, m, closed = false) => mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => V(...p)), closed), 120, r, 12, closed), m);
 
 // ---------- camera, accumulation, grade
-let acc, tmp, quad, qs, qc, sumM, outM, blurM, b1, b2, camera;
+let acc, tmp, quad, qs, qc, sumM, outM, blurM, b1, b2, t1, t2, camera;
 const full = (m, t) => { quad.material = m; R.setRenderTarget(t); R.render(qs, qc); };
 const vs = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const init = (w, h) => {
   W = w; H = h; R = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }); R.setPixelRatio(1); R.setSize(W, H); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NoToneMapping; document.body.append(R.domElement); R.autoClear = false;
-  const rt = (a, b, o = {}) => new THREE.WebGLRenderTarget(a, b, { type: THREE.HalfFloatType, ...o }); acc = rt(W, H, { type: THREE.FloatType, depthBuffer: false }); tmp = rt(W, H); b1 = rt(W >> 2, H >> 2); b2 = rt(W >> 2, H >> 2);
+  const rt = (a, b, o = {}) => new THREE.WebGLRenderTarget(a, b, { type: THREE.HalfFloatType, ...o }); acc = rt(W, H, { type: THREE.FloatType, depthBuffer: false }); tmp = rt(W, H); b1 = rt(W >> 2, H >> 2); b2 = rt(W >> 2, H >> 2); t1 = rt(W >> 1, H >> 1); t2 = rt(W >> 1, H >> 1);
   qs = new THREE.Scene(); qc = new THREE.Camera(); quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; qs.add(quad); const sm = (f, uniforms, o = {}) => new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: 'varying vec2 u;' + f, uniforms, depthTest: false, depthWrite: false, ...o });
   sumM = sm('uniform sampler2D a;uniform float k;void main(){gl_FragColor=vec4(min(texture2D(a,u).rgb,vec3(14.))*k,1.);}', { a: { value: null }, k: { value: 1 } }, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, transparent: true });
   blurM = sm('uniform sampler2D a;uniform vec2 d;uniform float c;void main(){vec3 s=vec3(0.);float w=0.;for(int i=-14;i<=14;i++){float g=exp(-float(i*i)/70.);vec3 q=texture2D(a,u+d*float(i)).rgb;s+=(c>0.?max(q-vec3(.8),0.):q)*g;w+=g;}gl_FragColor=vec4(s/w,1.);}', { a: { value: null }, d: { value: new THREE.Vector2() }, c: { value: 0 } });
-  outM = sm(`uniform sampler2D a,b;uniform float k,fade;vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
-  void main(){vec3 c=texture2D(a,u).rgb;vec3 l=c+texture2D(b,u).rgb*k;vec3 t=pow(aces(l*.92),vec3(1./2.2));vec2 p=u-.5;t*=1.-.5*dot(p,p);t=mix(vec3(0.),t,fade);t+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9,78.2)))*43758.5)-.5)/255.;gl_FragColor=vec4(t,1.);}`, { a: { value: null }, b: { value: null }, k: { value: .4 }, fade: { value: 1 } });
+  outM = sm(`uniform sampler2D a,b,e;uniform float k,fade,tilt;uniform vec4 keep;vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+  void main(){vec3 c=texture2D(a,u).rgb;if(tilt>0.)c=mix(c,texture2D(e,u).rgb,tilt*smoothstep(.16,.46,abs(u.y-.52))*max(smoothstep(-.002,.002,abs(u.x-keep.x)-keep.z),smoothstep(-.0012,.0012,abs(u.y-keep.y)-keep.w)));vec3 l=c+texture2D(b,u).rgb*k;vec3 t=pow(aces(l*.92),vec3(1./2.2));vec2 p=u-.5;t*=1.-.5*dot(p,p);t=mix(vec3(0.),t,fade);t+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9,78.2)))*43758.5)-.5)/255.;gl_FragColor=vec4(t,1.);}`, { a: { value: null }, b: { value: null }, k: { value: .4 }, fade: { value: 1 }, e: { value: null }, tilt: { value: 0 }, keep: { value: new THREE.Vector4() } });
   camera = new THREE.PerspectiveCamera(50, W / H, .01, 400);
 };
 const place = (c, [p, t, roll], ox, oy, focus) => { c.up.set(0, 0, 1); c.position.copy(p); c.lookAt(t); c.rotateZ(roll); if (ox || oy) { const d = c.getWorldDirection(V(0, 0, 0)), F = c.position.clone().addScaledVector(d, focus), q = c.quaternion.clone(), x = V(1, 0, 0).applyQuaternion(q), y = V(0, 1, 0).applyQuaternion(q); c.position.addScaledVector(x, ox).addScaledVector(y, oy); c.up.copy(y); c.lookAt(F); } c.updateMatrixWorld(); };
@@ -65,6 +66,7 @@ const frame = (film, t, dt, N) => {
   }
   const bl = (s, d, x, y, c) => { blurM.uniforms.a.value = s.texture; blurM.uniforms.d.value.set(x, y); blurM.uniforms.c.value = c; full(blurM, d); };
   bl(acc, b1, 1.3 / (W >> 2), 0, 1); bl(b1, b2, 0, 1.3 / (H >> 2), 0); bl(b2, b1, 3 / (W >> 2), 0, 0); bl(b1, b2, 0, 3 / (H >> 2), 0);
+  const tl = film.tilt || 0; if (tl) { bl(acc, t1, .42 / (W >> 1), 0, 0); bl(t1, t2, 0, .42 / (H >> 1), 0); } outM.uniforms.e.value = t2.texture; outM.uniforms.tilt.value = tl; if (film.keep) outM.uniforms.keep.value.set(...film.keep);
   outM.uniforms.a.value = acc.texture; outM.uniforms.b.value = b2.texture; outM.uniforms.k.value = film.bloom; outM.uniforms.fade.value = film.fade(t); full(outM, null);
   return R.domElement.toDataURL('image/jpeg', .95);
 };
@@ -75,5 +77,9 @@ const text = (glyphs, str, h, depth, face, side, bevel = .018) => {
     if (!sp.subPaths.length) continue; const e = new THREE.ExtrudeGeometry(sp.toShapes(false), { depth: depth / h, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel * .7, bevelSegments: 2, curveSegments: 7 }); const m = new THREE.Mesh(e, [face, side]); m.castShadow = m.receiveShadow = true; geos.add(m); }
   geos.position.set(-w * h / 2, 0, -.36 * h); geos.scale.setScalar(h); const inner = new THREE.Group(); inner.rotation.x = pi / 2; geos.rotation.set(0, 0, 0); const o = new THREE.Group(); geos.position.set(-w * h / 2, -.36 * h, 0); inner.add(geos); o.add(inner); o.userData.w = w * h; return o;
 };
+// one mesh per material, for things that move as a whole
+const bake = g => { g.updateMatrixWorld(true); const inv = g.matrixWorld.clone().invert(), by = new Map(), out = new THREE.Group(); g.traverse(m => { if (!m.isMesh) return; let q = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); const mats = Array.isArray(m.material) ? m.material : [m.material], gr = Array.isArray(m.material) ? m.geometry.groups : [{ start: 0, count: Infinity, materialIndex: 0 }]; for (const k of Object.keys(q.attributes)) if (k !== 'position' && k !== 'normal') q.deleteAttribute(k); q.applyMatrix4(inv.clone().multiply(m.matrixWorld)); if (m.matrixWorld.determinant() < 0) { const p = q.attributes; for (const a of [p.position, p.normal]) for (let i = 0; i < a.count; i += 3) for (let c = 0; c < 3; c++) { const x = a.array[(i + 1) * 3 + c]; a.array[(i + 1) * 3 + c] = a.array[(i + 2) * 3 + c]; a.array[(i + 2) * 3 + c] = x; } }
+  for (const { start, count, materialIndex } of gr) { const n = Math.min(count, q.attributes.position.count - start), z = new THREE.BufferGeometry(); for (const k of ['position', 'normal']) z.setAttribute(k, new THREE.BufferAttribute(q.attributes[k].array.slice(start * 3, (start + n) * 3), 3)); const mt = mats[materialIndex]; by.has(mt) || by.set(mt, []); by.get(mt).push(z); } });
+  for (const [m, gs] of by) out.add(mesh(mergeGeometries(gs), m)); return out; };
 const env = (strips, fill) => studio(strips, fill), reseed = n => { seed = n; }, renderer = () => R;
-export { THREE, V, pi, sin, cos, max, min, exp, abs, cl, mix, smooth, eio, rnd, reseed, env, mat, glow, mesh, lathe, cyl, ring, box, at, group, hole, plate, gear, pipe, text, init, frame, renderer };
+export { THREE, bake, V, pi, sin, cos, max, min, exp, abs, cl, mix, smooth, eio, rnd, reseed, env, mat, glow, mesh, lathe, cyl, ring, box, at, group, hole, plate, gear, pipe, text, init, frame, renderer };
