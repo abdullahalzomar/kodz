@@ -1,5 +1,5 @@
 #!/bin/bash
-# Draws every frame, builds the sound and joins them: bash make.sh  (about 30 minutes). Needs footage/vo.mp3
+# Draws every frame, builds the sound and joins them: bash make.sh  (about 30 minutes). Needs footage/vo.mp3 and footage/name.mp3
 set -e; cd "$(dirname "$0")"; export NODE_PATH=$(npm root -g); mkdir -p renders
 ../../.venv/bin/python 3d/glyphs.py # needs: .venv/bin/pip install uharfbuzz fonttools
 for i in 0 1 2; do node 3d/render.mjs renders/frames --from $i --step 3 & done; wait

@@ -1,9 +1,11 @@
-"""Builds the film's sound. Needs footage/vo.mp3, writes assets/mix.wav. Times match CAPS and K in 3d/film.js"""
+"""Builds the film's sound. Needs footage/vo.mp3 and footage/name.mp3 (the closing line), writes assets/mix.wav. Times match CAPS and K in 3d/film.js"""
 import os, sys
 here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, f'{here}/../../scripts')
 from synth import *
 N = 30*SR; mus, fx, vo = (np.zeros((N, 2)) for _ in range(3)); nar = load(f'{here}/footage/vo.mp3')
-for a, b, t in ((0, 3.3, .35), (3.7, 6.85, 4.2), (6.97, 10.36, 7.9), (10.36, 12.34, 11.8), (12.35, 15.36, 14.4), (15.42, 18.3, 18.), (18.8, 22.5, 21.8), (22.55, 23.98, 26.3), (24.1, 25.12, 28.1)): put(vo, t, env(nar[int(a*SR):int(b*SR)].copy(), .012, .05))
+for a, b, t in ((0, 3.3, .35), (3.7, 6.85, 4.2), (6.97, 10.36, 7.9), (10.36, 12.34, 11.8), (12.35, 15.36, 14.4), (15.42, 18.3, 18.), (18.8, 22.5, 21.8), ): put(vo, t, env(nar[int(a*SR):int(b*SR)].copy(), .012, .05))
+end = load(f'{here}/footage/name.mp3'); end *= loud(nar)/loud(end)
+for a, b, t in ((0, 2.35, 26.), (2.38, 3.52, 28.13)): put(vo, t, env(end[int(a*SR):int(b*SR)].copy(), .012, .05))
 vo *= .16/loud(vo)
 B = 60/96; swell = lambda x, a, r: env(x, a, r)
 def pluck(n, d=.9): t = T(d); f = note(n); return env(sum(np.sin(2*np.pi*f*k*t)*np.exp(-t*(4+2.4*k))/k for k in (1, 2, 3, 4)), .003, .1)
