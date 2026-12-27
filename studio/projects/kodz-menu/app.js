@@ -17,7 +17,7 @@ const loader = new THREE.TextureLoader(), tex = (src, done) => { const t = loade
 const paint = (n, f) => { const c = document.createElement('canvas'); c.width = c.height = n; f(c.getContext('2d'), n); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
 const soft = rgb => paint(256, (g, n) => { const r = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); for (let i = 0; i <= 10; i++) r.addColorStop(i / 10, `rgba(${rgb},${(1 - i / 10) ** 2 * (1 + i / 5)})`); g.fillStyle = r; g.fillRect(0, 0, n, n); });
 const shadeT = soft('70,110,52'), steamT = soft('255,255,255');
-const flat = (o, x = {}) => new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, ...o, ...x });
+const fade = paint(64, (g, n) => { const r = g.createLinearGradient(0, 0, 0, n); r.addColorStop(.35, '#000'); r.addColorStop(1, '#fff'); g.fillStyle = r; g.fillRect(0, 0, n, n); }), flat = (o, x = {}) => new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, ...o, ...x });
 
 // a surface of revolution whose front half carries the photo, and whose hidden back mirrors it
 const cup = (p, ready) => {
@@ -26,7 +26,7 @@ const cup = (p, ready) => {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix);
   const side = tex(p.side, ready), top = tex(p.top, ready), spin = new THREE.Group(), wall = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: side, toneMapped: false })), lid = new THREE.Mesh(new THREE.CircleGeometry(p.rx, 96), new THREE.MeshBasicMaterial({ map: top, toneMapped: false }));
   lid.rotation.x = -PI / 2; lid.position.y = H / 2 + .0005; spin.add(wall, lid);
-  const ghost = new THREE.Mesh(g, flat({ map: side, opacity: .13, side: THREE.BackSide, depthWrite: false })); ghost.scale.y = -1; ghost.position.y = -H; ghost.renderOrder = -2; spin.add(ghost);
+  const ghost = new THREE.Mesh(g, flat({ map: side, alphaMap: fade, opacity: .24, side: THREE.BackSide, depthWrite: false })); ghost.scale.y = -1; ghost.position.y = -H; ghost.renderOrder = -2; spin.add(ghost);
   const node = new THREE.Group(), sh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), flat({ map: shadeT, opacity: .8, depthWrite: false })); sh.rotation.x = -PI / 2; sh.scale.set(p.rb * 4.6, p.rb * 3, 1); sh.position.set(p.rb * .75, -H / 2 - .001, -p.rb * .1); sh.renderOrder = -1; node.add(spin, sh);
   return { node, spin, e, tall: p.by + p.rby - p.cy + p.ry, wide: 2 * p.rx, H, top: H / 2, r: p.rx, yaw: 1.0, lo: e - .32, hi: 1.12 };
 };
@@ -61,7 +61,7 @@ const size = () => {
   W = innerWidth; Hh = innerHeight; wide = W >= 860; GL.setSize(W, Hh, false); cam.aspect = W / Hh;
   const top = $('#tabs').getBoundingClientRect().bottom || 20, bottom = wide ? Hh - 30 : Hh - $('#panel').offsetHeight, room = bottom - top, x0 = wide ? 440 : 0;
   nameEls.forEach(b => { b.style.fontSize = '100px'; b.style.width = 'max-content'; const w = b.offsetWidth; b.style.width = ''; b.fs = min((W - x0 - 32) / w * 100, room * .24, 190); b.style.fontSize = b.fs + 'px'; });
-  zone = { top, bottom, room, x: (x0 + W) / 2, nameTop: top + room * .035 }; $('#tip').style.top = bottom - 34 + 'px';
+  zone = { top, bottom, room, x: (x0 + W) / 2, nameTop: top + room * .035 }; $('#tip').style.top = bottom - 34 + 'px'; $('#tip').style.transform = `translateX(${x0 / 2}px)`;
   for (const [id, x] of [['#next', x0 + 24], ['#prev', W - 72]]) { $(id).style.left = x + 'px'; $(id).style.top = top + room / 2 + 'px'; }
 };
 const show = i => {
@@ -101,7 +101,7 @@ const draw = (t, dt) => {
     m.root.position.set(x, y, z); m.root.scale.setScalar(max(.001, s)); m.root.rotation.z = lean;
     m.spin.rotation.y = roll * (1 - on) + idle + (i === cur ? pull * on : 0) + extra;
     m.node.rotation.x = m.e + (i === cur ? cl(pitch, m.lo - m.e, m.hi - m.e) * on : 0);
-    if (m.steam) m.steam.forEach((q, j) => { const u = (t * .22 + j / 4) % 1; q.position.set(sin(t * .8 + j * 2.1 + u * 3) * m.r * .22, m.top + u * m.r * 1.9 * mix(1, .4, on), 0); q.scale.setScalar(m.r * (.7 + u * 1.1)); q.material.opacity = calm ? 0 : .2 * sin(PI * u) * (1 - a); });
+    if (m.steam) m.steam.forEach((q, j) => { const u = (t * .22 + j / 4) % 1; q.position.set(sin(t * .8 + j * 2.1 + u * 3) * m.r * .22, m.top + u * m.r * 1.25 * mix(1, .4, on), 0); q.scale.setScalar(m.r * (.7 + u * 1.1)); q.material.opacity = calm ? 0 : .17 * sin(PI * u) * (1 - a); });
   }
   nameEls.forEach((b, i) => { const d = i - pos, on = abs(d) < 1.05; b.style.visibility = on ? '' : 'hidden'; if (on) { b.style.top = zone.nameTop + 'px'; b.style.transform = `translateX(${(zone.x - W / 2) - d * W * 1.05}px) translateY(${-look * Hh * .5}px)`; b.style.opacity = 1 - look; } });
   GL.render(scene, cam);
