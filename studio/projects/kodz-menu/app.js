@@ -40,9 +40,9 @@ const relief = (p, ready) => {
 const live = new Map(), steam = [];
 const get = i => {
   if (live.has(i)) return live.get(i);
-  const it = items[i], p = pics[it.pic || it.id], m = (p.side ? cup : relief)(p), root = new THREE.Group(); root.add(m.node); scene.add(root);
+  const it = items[i], p = pics[it.pic || it.id], m = (p.side ? cup : relief)(p, () => { m.got++; }), root = new THREE.Group(); root.add(m.node); scene.add(root);
   // small cups stay smaller, but every item fills its stage
-  m.s = min(2.5 / (m.tall ** .55 * .75 ** .45), 2.05 / m.wide); Object.assign(m, { root, born: -9, ghosted: 0 });
+  m.s = min(2.5 / (m.tall ** .55 * .75 ** .45), 2.05 / m.wide); Object.assign(m, { root, got: 0, need: p.side ? 2 : 1, born: null });
   if (it.hot) m.steam = [0, 1, 2, 3].map(j => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: steamT, transparent: true, depthWrite: false, depthTest: false })); s.renderOrder = 5; m.node.add(s); return s; });
   live.set(i, m); return m;
 };
@@ -93,9 +93,9 @@ const draw = (t, dt) => {
   const [cx, cy] = place(mix(zone.x, W / 2, look), mix(zone.top + zone.room * .585, Hh * .5, look)), gap = max(W / px * .74, 2.2), near = Math.round(pos);
   for (let i = max(0, near - 2); i <= min(N - 1, near + 2); i++) get(i); for (const i of [...live.keys()]) if (abs(i - near) > 4) drop(i);
   for (const [i, m] of live) {
-    const d = i - pos, a = abs(d); m.root.visible = a < 1.6 && (look < .02 || i === cur); if (!m.root.visible) continue;
-    const on = i === cur ? look : 0, idle = calm ? 0 : sin(t * .9) * (m.flat ? .13 : .2) * (1 - on) * cl(1 - a * 2), pull = m.yaw * Math.tanh((yaw) / m.yaw), roll = m.flat ? -.35 * Math.tanh(d * 1.4) : -d * 1.5;
-    let s = m.s * mix(1, .72, ease(a)), x = cx - d * gap, y = cy + a * a * .12, z = -a * 1.2, extra = 0;
+    const d = i - pos, a = abs(d); m.root.visible = m.got >= m.need && a < 1.6 && (look < .02 || i === cur); if (!m.root.visible) continue;
+    if (m.born === null) m.born = t; const on = i === cur ? look : 0, idle = calm ? 0 : sin(t * .9) * (m.flat ? .13 : .2) * (1 - on) * cl(1 - a * 2), pull = m.yaw * Math.tanh((yaw) / m.yaw), roll = m.flat ? -.35 * Math.tanh(d * 1.4) : -d * 1.5;
+    let s = m.s * mix(1, .72, ease(a)) * mix(.8, 1, calm || manual ? 1 : 1 - (1 - cl((t - m.born) / .35)) ** 3), x = cx - d * gap, y = cy + a * a * .12, z = -a * 1.2, extra = 0;
     if (fly && fly.i === i) { const u = (t - fly.t) / .55; if (u < 1) { const b = $('#bag').getBoundingClientRect(), [bx, by] = place(b.x + b.width / 2, b.y + b.height / 2), k = u * u; x = mix(x, bx, k); y = mix(y, by, k) + sin(u * PI) * .35; s *= 1 - .93 * k; extra = u * 4 * (m.flat ? .1 : 1); } else { const v = u - 1; s *= 1 - exp(-v * 5) * cos(v * 13); if (v > 2.5) fly = null; } }
     const lean = calm ? 0 : cl(vel * .05, -.16, .16) * (1 - on);
     m.root.position.set(x, y, z); m.root.scale.setScalar(max(.001, s)); m.root.rotation.z = lean;
@@ -129,4 +129,4 @@ const start = max(0, items.findIndex(i => i.start)); pos = start; show(start); s
 document.fonts?.ready.then(() => { size(); });
 const loop = now => { const dt = min(.05, (now - last) / 1000); last = now; if (!document.hidden && !$('dialog[open]')) { if (screenMode) { auto += dt; if (auto > 5.5) { auto = 0; go((cur + 1) % N); } } draw(now / 1000, dt); } requestAnimationFrame(loop); };
 // for filming the page frame by frame
-if (manual) { document.body.classList.add('still'); window.stage = { draw, add, setLook, show, at: p => { pos = p; const i = Math.round(p); if (i !== cur) show(i); }, turn: (y, p) => { yaw = y; pitch = p; }, push: v => { vel = v; }, N, cur: () => cur }; } else requestAnimationFrame(loop);
+if (manual) { document.body.classList.add('still'); window.stage = { draw, add, setLook, show, at: p => { pos = p; const i = Math.round(p); if (i !== cur) show(i); }, turn: (y, p) => { yaw = y; pitch = p; }, push: v => { vel = v; }, N, cur: () => cur, ready: () => [...live.values()].every(m => m.got >= m.need) }; } else requestAnimationFrame(loop);
