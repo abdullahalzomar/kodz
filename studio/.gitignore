@@ -1,0 +1,17 @@
+node_modules/
+.venv/
+# الخام والتصدير ملفات ثقيلة، لا تدخل المستودع
+projects/*/footage/
+projects/*/renders/
+projects/*/out/
+projects/*/snapshots/
+projects/*/.hyperframes/
+# المستودع عام، وسكربت العميل خاص. لرفعه عمدًا: git add -f
+projects/*/script.json
+projects/*/script.pdf
+projects/*/subs.srt
+# يتولّد من 3d/render.mjs و sound.py
+projects/*/assets/3d.mp4
+projects/*/assets/mix.wav
+__pycache__/
+projects/*/assets/*.mp4

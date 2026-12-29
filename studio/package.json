@@ -1,0 +1,23 @@
+{
+  "name": "kodz-studio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "new": "node scripts/new.mjs",
+    "script": "node scripts/script.mjs",
+    "preview": "node scripts/hf.mjs preview",
+    "check": "node scripts/hf.mjs check",
+    "snap": "node scripts/hf.mjs snapshot",
+    "render": "node scripts/hf.mjs render",
+    "cut": "node scripts/cut.mjs",
+    "deliver": "node scripts/deliver.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "hyperframes": "0.10.75",
+    "three": "^0.180.0"
+  }
+}
