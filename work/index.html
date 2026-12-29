@@ -28,7 +28,7 @@ dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding
 #ft,#ct{display:inline-block}#ct{font-size:15px;margin-inline-start:10px}
 #list{display:none}@media(min-width:1000px) and (min-height:600px){#list{position:absolute;left:24px;bottom:24px;width:calc((100vw - 56.25dvh)/2 - 60px);max-width:300px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;z-index:2}#list button{aspect-ratio:9/12;border-radius:8px;overflow:hidden;opacity:.6}#list button:hover{opacity:1}#list .on{opacity:1;outline:3px solid currentColor;outline-offset:2px}#list img{width:100%;height:100%;object-fit:cover;display:block}}
 @media(max-width:900px){main{--w:calc((100vw - 44px)/4);--g:8px;width:auto;padding:0 10px 22px}#wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:600px){main{--g:5px;padding:0 6px 18px}#wall{grid-template-columns:repeat(3,minmax(0,1fr))}header{height:74px;padding:0 8px;gap:12px}header svg{width:66px}h1{font-size:15px}.p{padding:0 15px;min-height:46px;font-size:15px}.t{border-radius:10px;aspect-ratio:auto;height:calc((100svh - 100px)/4);min-height:150px;max-height:230px}.t b{font-size:13px;padding:26px 8px 8px}#stage video{width:100vw}#pv,#nx{opacity:.7}small{padding:0 6px}.t:nth-child(3),.t:nth-child(4){grid-column:span 2}.t:nth-child(4) video{object-position:50% 14%}}
+@media(max-width:600px){main{--g:5px;padding:0 6px 18px}#wall{grid-template-columns:repeat(3,minmax(0,1fr))}header{height:74px;padding:0 8px;gap:12px}header svg{width:66px}h1{font-size:15px}.p{padding:0 15px;min-height:46px;font-size:15px}.t{border-radius:10px}.t b{font-size:13px;padding:26px 8px 8px}#stage video{width:100vw}#pv,#nx{opacity:.7}}
 ::view-transition-group(film){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* social posts */
@@ -42,10 +42,29 @@ dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding
 #px{top:14px;right:14px}#pp{right:14px;top:calc(50% - 25px)}#pn{left:14px;top:calc(50% - 25px)}
 @media(max-width:900px){#pg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){#posts h2{font-size:16px;padding:0 6px}#pg{grid-template-columns:repeat(2,minmax(0,1fr))}.po{border-radius:10px}#pp,#pn{opacity:.75}}
-#contact{margin-top:34px;padding:26px 0 8px;border-top:1px solid #2c292c}#contact h2{font-size:19px;font-weight:500;margin-bottom:14px}#contact div{display:flex;flex-wrap:wrap;gap:10px}#contact .q{background:#242124;color:#fff}.hc{min-height:48px;display:inline-flex;align-items:center;padding:0 8px;font-weight:500}@media(max-width:600px){.hc{display:none}#contact{padding-inline:6px}#contact h2{font-size:16px}#contact .p{width:100%;justify-content:center}}</style></head><body>
+#contact{margin-top:34px;padding:26px 0 8px;border-top:1px solid #2c292c}#contact h2{font-size:19px;font-weight:500;margin-bottom:14px}#contact div{display:flex;flex-wrap:wrap;gap:10px}#contact .q{background:#242124;color:#fff}.hc{min-height:48px;display:inline-flex;align-items:center;padding:0 8px;font-weight:500}@media(max-width:600px){.hc{display:none}#contact{padding-inline:6px}#contact h2{font-size:16px}#contact .p{width:100%;justify-content:center}}/* projects */
+main{--W:min(calc(100vw - 32px),1500px);--h:calc((var(--W) - 60px)/4.9);width:var(--W);padding:0 0 22px}
+#wall{display:flex;flex-wrap:wrap;gap:40px 36px}
+.pj h2{font-size:21px;font-weight:700;line-height:1.4}.pj p{font-size:15px;line-height:1.6;opacity:.82;margin-bottom:12px}
+.md{display:flex;gap:10px}.md>*{height:var(--h);flex:none}
+.md .t{aspect-ratio:9/16}.md .po{aspect-ratio:4/5}.md .po img{height:100%}
+.pj-it{width:100%}.pj-one{width:calc(var(--h)*.5625)}
+@media(hover:hover){#wall:hover .t:not(:hover){opacity:1}.md:hover>:not(:hover){opacity:.62}.md .t:hover,.md .po:hover{transform:scale(1.05);position:relative}}
+@media(max-width:1000px){
+.pj-it,.pj-six{width:100%}.pj-it .md,.pj-six .md{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}.pj-it .md>*,.pj-six .md>*{height:auto}
+.pj-it .t{grid-column:span 3}.pj-it .po{grid-column:span 4}.pj-six .t{grid-column:span 2}
+.pj-pair{--h:calc((var(--W) - 56px)/2/1.3625)}.pj-one{--h:calc((var(--W) - 36px)/2/.5625*.6)}
+}
+@media(max-width:600px){
+main{--W:calc(100vw - 20px)}#wall{gap:32px 8px}.md{gap:6px}.pj h2{font-size:18px}.pj p{font-size:14px;margin-bottom:8px}
+.pj-it .t{grid-column:span 6}.pj-six .t{grid-column:span 4}
+.pj-pair{width:100%;--h:calc((var(--W) - 6px)/1.3625)}.pj-one{--h:calc((var(--W) - 8px)/2/.5625)}
+header{padding:0}#contact{padding-inline:0}
+}
+</style></head><body>
 <main><header><svg viewBox="0 0 206 56" role="img" aria-label="KODZ"><path d="M6 52V4"/><path d="M38 5L10 28L39 51"/><path d="M72 8A20 20 0 1 1 71.9 8H73"/><path d="M108 48V8H122A20 20 0 0 1 122 48H104"/><path d="M160 8H196L164 48H202"/></svg><h1>معرض أعمالي</h1><a class="hc" href="#contact">تواصل معي</a><button class="p" id="all"><i></i>شغّل الكل</button></header>
 <div id="wall"></div>
-<section id="posts" aria-labelledby="ph"><h2 id="ph">تصاميم سوشيال ميديا</h2><div id="pg"></div></section>
+
 <section id="contact" aria-labelledby="ch"><h2 id="ch">عندك مشروع أو وظيفة؟ تواصل معي</h2><div><a class="p" href="https://wa.me/966509880896" target="_blank" rel="noopener">واتساب <bdi dir="ltr">+966 50 988 0896</bdi></a><a class="p q" href="mailto:abdullahalzomar54@gmail.com"><bdi dir="ltr">abdullahalzomar54@gmail.com</bdi></a></div></section><small>أنفّذ بأدوات الذكاء الاصطناعي. بعض الأعمال نماذج مقترحة وليست حملات منشورة، وأسماء الجهات وشعاراتها ملك لأصحابها، والأسعار والأرقام داخل النماذج أمثلة.</small></main>
 <dialog id="dlg" aria-label="مشغّل الفيديو"><div id="stage"><video id="film" playsinline></video></div><span id="big"></span>
 <button class="x" id="cl" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button class="x" id="mu" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wv" d="M17 8.5a5 5 0 010 7"/></svg></button><button class="x" id="pv" aria-label="الفيديو السابق"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button><button class="x" id="nx" aria-label="الفيديو التالي"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
@@ -68,7 +87,16 @@ const F=[['sidda','سدّة','قهوة محبوكة بخيط واحد. نموذ�
 ['head','وقّف السكرول','المنتج هو الممثل الوحيد','#46104c','#fff'],
 ['pillars','الركيزة الأولى: الأمن','IT Pillars: فيديو حملة','#17191c','#fff']];
 // wall
-$('wall').insertAdjacentHTML('afterbegin',F.map((f,i)=>`<button class="t" data-i="${i}" aria-label="شغّل ${f[1]}"><video muted loop playsinline preload="metadata" poster="v/l-${f[0]}.jpg" src="v/l-${f[0]}.mp4"></video><b>${f[1]}</b></button>`).join(''));
+// projects: [layout, name, description, videos, posts]
+const J=[['it','IT Pillars','فيديوهات شرح وتوعية وتصاميم سوشيال ميديا لشركة حلول تقنية',['patch','ncm','late','pillars'],['pillars-main','keys','network']],
+['pair','سدّة','قهوة سعودية. نموذج مقترح',['sidda'],['sidda']],
+['pair','دايركت','أفلام حماية السيارات. نموذج مقترح',['direct'],['direct']],
+['pair','ثنايا','عيادة أسنان. نموذج مقترح',['thanaya'],['thanaya']],
+['six','KODZ','إعلانات ومحتوى لبراندي الخاص',['ball','sufra','khat','services','baseet','mukhrij'],[]],
+['one','ربى الغيم','كمباوند، مشروع تخيّلي',['ruba'],[]],
+['one','سماعات رأس','إعلان منتج',['head'],[]]];
+const O=J.flatMap(j=>j[3]);F.sort((a,b)=>O.indexOf(a[0])-O.indexOf(b[0]));
+$('wall').innerHTML=J.map(j=>`<section class="pj pj-${j[0]}"><h2>${j[1]}</h2><p>${j[2]}</p><div class="md">${j[3].map(k=>{const i=O.indexOf(k),f=F[i];return `<button class="t" data-i="${i}" aria-label="شغّل ${f[1]}"><video muted loop playsinline preload="metadata" poster="v/l-${k}.jpg" src="v/l-${k}.mp4"></video><b>${f[1]}</b></button>`}).join('')}${j[4].map(k=>`<button class="po" data-p="${k}"></button>`).join('')}</div></section>`).join('');
 const W=[...document.querySelectorAll('button.t')],near=new Set;let turn=0;
 const wave=()=>{const on=!calm&&!document.hidden&&!$('dlg').open;W.forEach((t,i)=>{const v=t.firstChild,y=on&&near.has(t)&&(!touch||(i+turn)%4==0);if(y){if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()})};
 const eye=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?near.add(e.target):near.delete(e.target));wave()});W.forEach((t,i)=>{eye.observe(t);t.onclick=()=>open(i);if(!touch){t.onpointerenter=()=>document.body.style.backgroundColor=F[i][3]=='#efe5d3'?'#5a1d18':F[i][3];t.onpointerleave=()=>document.body.style.backgroundColor=''}});
@@ -97,8 +125,9 @@ const P=[['pillars-main','ما الذي يحمل أعمال منشأتك؟','IT 
 ['keys','أي هذه المفاتيح يفتح كل شيء؟','IT Pillars: إدارة الصلاحيات العالية','#17191c'],
 ['network','عطل واحد. هل ستراه أولًا؟','IT Pillars: مراقبة الشبكات','#17191c'],
 ['thanaya','كل ستة أشهر، ابتسامة','عيادة ثنايا للأسنان. نموذج مقترح','#0f766d']];
-$('pg').innerHTML=P.map(p=>`<button class="po" aria-label="اعرض ${p[1]}"><img src="${I[p[0]]}" width="1080" height="1350" loading="lazy" alt="${p[1]}. ${p[2]}"></button>`).join('');
-const B=[...$('pg').children],d=$('pd');let n=0,x0=null;
+const B=[...document.querySelectorAll('.po')];P.sort((a,b)=>B.findIndex(x=>x.dataset.p==a[0])-B.findIndex(x=>x.dataset.p==b[0]));
+B.forEach((b,i)=>{const p=P[i];b.setAttribute('aria-label','اعرض '+p[1]);b.innerHTML=`<img src="${I[p[0]]}" width="1080" height="1350" alt="${p[1]}. ${p[2]}">`});
+const d=$('pd');let n=0,x0=null;
 const show=i=>{n=(i+P.length)%P.length;const p=P[n];$('pi').src=I[p[0]];$('pi').alt=p[1];$('pt').textContent=p[1];$('ps').textContent=p[2];d.style.background=p[3]};
 B.forEach((b,i)=>b.onclick=()=>{show(i);d.showModal()});
 $('px').onclick=()=>d.close();$('pn').onclick=()=>show(n+1);$('pp').onclick=()=>show(n-1);
