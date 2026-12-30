@@ -1,0 +1,26 @@
+export const W=1080,H=1920,TAU=Math.PI*2,PI=Math.PI;
+export const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lp=(a,b,k)=>a+(b-a)*k;
+export const lin=x=>x,sm=x=>x*x*(3-2*x),eo=x=>1-(1-x)**3,ei=x=>x*x*x,eio=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2,ex=x=>x>=1?1:1-2**(-10*x),bk=x=>1+2.4*(x-1)**3+1.4*(x-1)**2,el=x=>x<=0?0:x>=1?1:2**(-9*x)*Math.sin((x*9-.75)*TAU/3)+1;
+export const p=(t,a,b,e=sm)=>e(cl((t-a)/(b-a)));
+export const kf=(t,K,e=sm)=>{if(t<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(t<K[i][0]){const k=(K[i][2]||e)((t-K[i-1][0])/(K[i][0]-K[i-1][0])),a=K[i-1][1],b=K[i][1];return Array.isArray(a)?a.map((v,j)=>lp(v,b[j],k)):lp(a,b,k)}return K[K.length-1][1]};
+export const io=(t,a,b,d=.3,e=bk,f=ei)=>t<a?0:t>b?0:Math.min(e(cl((t-a)/d)),1.2)*(1-f(cl((t-b+d*.7)/(d*.7))));
+export const rnd=s=>{let a=s*1e4|0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+export const h1=i=>{const x=Math.sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)};
+export let c;const mk=(w=W,h=H)=>{const a=document.createElement('canvas');a.width=w;a.height=h;return a};export{mk};
+export const on=(ctx,f)=>{const o=c;c=ctx;f();c=o};
+export const G=(x,y,s,r,f)=>{c.save();c.translate(x,y);if(r)c.rotate(r);if(Array.isArray(s))c.scale(s[0],s[1]);else if(s!==1)c.scale(s,s);f();c.restore()};
+export const A=(a,f)=>{if(a<=.002)return;c.save();c.globalAlpha*=cl(a);f();c.restore()};
+export const clip=(path,f)=>{c.save();c.beginPath();path();c.clip();f();c.restore()};
+export const S=(path,fill,st,lw=8)=>{c.beginPath();path();if(fill){c.fillStyle=fill;c.fill()}if(st){c.strokeStyle=st;c.lineWidth=lw;c.lineJoin='round';c.lineCap='round';c.stroke()}};
+export const rr=(x,y,w,h,r)=>()=>c.roundRect(x,y,w,h,r),R=(x,y,w,h)=>()=>c.rect(x,y,w,h),C=(x,y,r)=>()=>{c.moveTo(x+r,y);c.arc(x,y,Math.max(0,r),0,TAU)},E=(x,y,a,b,r=0)=>()=>c.ellipse(x,y,Math.max(0,a),Math.max(0,b),r,0,TAU),
+L=(q,close)=>()=>{q.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));if(close)c.closePath()};
+export const B=(q,close=true)=>()=>{const n=q.length,g=i=>close?q[(i+n)%n]:q[cl(i,0,n-1)];c.moveTo(q[0][0],q[0][1]);for(let i=0;i<(close?n:n-1);i++){const a=g(i-1),b=g(i),d=g(i+1),e=g(i+2);c.bezierCurveTo(b[0]+(d[0]-a[0])/6,b[1]+(d[1]-a[1])/6,d[0]-(e[0]-b[0])/6,d[1]-(e[1]-b[1])/6,d[0],d[1])}if(close)c.closePath()};
+export const T=(s,x,y,z,font,col,o={})=>{c.save();c.font=`${o.w||800} ${z}px ${font}`;c.textAlign=o.al||'center';c.textBaseline=o.bl||'middle';c.direction=o.dir||'rtl';c.lineJoin='round';if(o.st){c.strokeStyle=o.st;c.lineWidth=o.lw||20;c.strokeText(s,x,y)}if(col){c.fillStyle=col;c.fillText(s,x,y)}c.restore()};
+export const TW=(s,z,font,w=800)=>{c.save();c.font=`${w} ${z}px ${font}`;const r=c.measureText(s).width;c.restore();return r};
+export const bg=(a,b)=>{let f=a;if(b){f=c.createLinearGradient(0,0,0,H);f.addColorStop(0,a);f.addColorStop(1,b)}c.fillStyle=f;c.fillRect(-W,-H,W*3,H*3)};
+export const mix=(a,b,k)=>{const q=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),x=q(a),y=q(b);return'#'+x.map((v,i)=>Math.round(lp(v,y[i],k)).toString(16).padStart(2,'0')).join('')};
+export const words=(t,L,y,z,font,col,o={})=>{const g=z*.28,ws=L.map(w=>TW(w[0],z,font,o.w||800)),tot=ws.reduce((a,b)=>a+b+g,-g);let x=W/2+tot/2;L.forEach((w,i)=>{const k=p(t,w[1],w[1]+.3,bk),X=x-ws[i]/2;x-=ws[i]+g;if(t>=w[1])G(X,y+(1-k)*z*.7,[lp(.7,1,k),lp(.7,1,k)],(1-k)*.12,()=>A(k*2,()=>T(w[0],0,0,z,font,w[2]||col,o)))})};
+export const cred=(a,col)=>A(a,()=>{T('مشروع تصوّري',W/2,1776,30,'Alex',col,{w:500});T('@kodzmotion',W/2,1822,28,'Mont',col,{w:700,dir:'ltr'})});
+let gr;export const film=(dur,draw,{mb=3,grain=.05,fps=30}={})=>{let a,b,x;
+ window.setup=async()=>{await Promise.all([...document.fonts].map(f=>f.load()));await document.fonts.ready;a=mk();b=mk();x=b.getContext('2d');c=a.getContext('2d');gr=mk(540,960);const g=gr.getContext('2d'),d=g.createImageData(540,960),r=rnd(3);for(let i=0;i<d.data.length;i+=4){const v=r()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);return{dur,fps}};
+ window.seek=t=>{const n=window.fastTest?1:mb;for(let i=0;i<n;i++){c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.save();draw(t+i/n*.5/fps);c.restore();x.globalAlpha=1/(i+1);x.drawImage(a,0,0)}x.globalAlpha=grain;x.globalCompositeOperation='soft-light';x.drawImage(gr,0,0,W,H);x.globalCompositeOperation='source-over';x.globalAlpha=1;return b.toDataURL('image/jpeg',.94)}};
