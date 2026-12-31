@@ -1,26 +1,31 @@
-.opt .nm,.opt .tag,.opt .lead,.opt .st,.opt .films{position:relative;z-index:1}
-/* ember: the word is what burns */
-#o1{background:radial-gradient(900px 520px at 72% 22%,#7A2606 0,#3A1205 45%,#1C0B05 78%)}
-#o1 .nm{background:linear-gradient(200deg,#FFF1B8 8%,#FFB02E 32%,#FF5A12 58%,#8E1C04 88%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 38px #ff5a1288)}
-/* smashed clay */
-#o2 .nm{font-size:318px!important;line-height:1.12;transform:scale(1.02,.74);transform-origin:50% 62%;filter:url(#clay);margin-bottom:-30px}
-/* the change that drops off the number */
-#o3::before{content:"٥٠";position:absolute;left:92px;top:22px;font:800 168px/1.3 kufam;color:#4A1FFF;transform:rotate(-17deg)}
-/* cut paper */
-#o4{background:linear-gradient(176deg,#0D4A38 0 100%)}
-#o4::before,#o4::after{content:"";position:absolute;inset:0 0 auto 0;height:640px;background:#146B50;clip-path:polygon(0 0,100% 0,100% 58%,88% 64%,74% 60%,61% 71%,47% 66%,33% 77%,18% 72%,0 84%)}
-#o4::after{height:520px;background:#1F8A66;clip-path:polygon(0 0,100% 0,100% 44%,84% 52%,70% 47%,55% 60%,40% 55%,24% 69%,10% 63%,0 73%)}
-#o4 .nm{-webkit-text-stroke:26px #FFF3DC;paint-order:stroke fill;color:#D9481F;filter:drop-shadow(0 14px 6px #0006);transform:rotate(-3deg);margin:-60px 0 -40px}
-/* manga */
-#o5::before{content:"";position:absolute;inset:0 0 auto 0;height:530px;background:repeating-conic-gradient(from 0deg at 42% 50%,#0B0B10 0 .9deg,#fff .9deg 5.5deg);-webkit-mask:radial-gradient(520px 230px at 42% 50%,#0000 70%,#000 160%),linear-gradient(#000 70%,#0000 98%);-webkit-mask-composite:source-in;mask-composite:intersect}
-#o5::after{content:"";position:absolute;inset:0 0 auto 0;height:640px;background:radial-gradient(#1246FF 32%,#0000 34%) 0 0/20px 20px;-webkit-mask:linear-gradient(215deg,#000 6%,#0000 42%)}
-#o5 .nm{line-height:.98;transform:skew(-9deg) rotate(-4deg);-webkit-text-stroke:22px #0B0B10;paint-order:stroke fill;filter:drop-shadow(-14px 12px 0 #1246FF);margin:-34px 0 10px}
-#o5 .tag{background:#fff;align-self:flex-start;padding-inline-end:18px;border-radius:40px}
-/* bubbles */
-#o6{background:#FF9CC4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1440'%3E%3Cdefs%3E%3CradialGradient id='b' cx='.38' cy='.32' r='.75'%3E%3Cstop offset='0' stop-color='%23ffe3ee'/%3E%3Cstop offset='.55' stop-color='%23ffb3d1'/%3E%3Cstop offset='1' stop-color='%23f24f90'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg transform='translate(190 215) scale(1.4)'%3E%3Ccircle r='100' fill='url(%23b)'/%3E%3Cellipse cx='-34' cy='-42' rx='20' ry='13' fill='%23fff' transform='rotate(-38 -34 -42)'/%3E%3C/g%3E%3Cg transform='translate(395 420) scale(0.74)'%3E%3Ccircle r='100' fill='url(%23b)'/%3E%3Cellipse cx='-34' cy='-42' rx='20' ry='13' fill='%23fff' transform='rotate(-38 -34 -42)'/%3E%3C/g%3E%3Cg transform='translate(95 455) scale(0.52)'%3E%3Ccircle r='100' fill='url(%23b)'/%3E%3Cellipse cx='-34' cy='-42' rx='20' ry='13' fill='%23fff' transform='rotate(-38 -34 -42)'/%3E%3C/g%3E%3Cg transform='translate(400 95) scale(0.4)'%3E%3Ccircle r='100' fill='url(%23b)'/%3E%3Cellipse cx='-34' cy='-42' rx='20' ry='13' fill='%23fff' transform='rotate(-38 -34 -42)'/%3E%3C/g%3E%3Cg transform='translate(820 735) scale(0.26)'%3E%3Ccircle r='100' fill='url(%23b)'/%3E%3Cellipse cx='-34' cy='-42' rx='20' ry='13' fill='%23fff' transform='rotate(-38 -34 -42)'/%3E%3C/g%3E%3Cg transform='translate(60 655) scale(0.3)'%3E%3Ccircle r='100' fill='url(%23b)'/%3E%3Cellipse cx='-34' cy='-42' rx='20' ry='13' fill='%23fff' transform='rotate(-38 -34 -42)'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
-#o6 .nm{font-size:300px!important;filter:drop-shadow(0 -7px 0 #ff5d93) drop-shadow(0 16px 14px #43082a44)}
-/* felt */
-#o7 .nm{filter:url(#fuzz)}
-/* one line that never lifts */
-#o8{background:#E7E1F0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1440' fill='none' stroke='%2317102E' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-20 470C10 476 34 468 58 440C120 380 178 300 196 214C200 188 190 166 197 138C208 92 274 84 290 130C298 160 286 184 262 190C226 196 210 170 226 144C240 124 268 128 276 146M262 190C300 204 318 240 322 280C328 340 342 402 372 468C322 484 276 452 226 470C178 486 120 470 58 440M262 190C232 236 226 306 244 372C250 402 262 430 282 462M322 280C296 300 280 296 262 284M372 468C404 474 432 470 462 462'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
-#o8 .nm{filter:url(#ink);margin-bottom:22px}
+/* each brand page is a frame of its own style; pictures come from art/draw.py and art/render.py */
+.opt .nm,.opt .tag,.opt .lead,.opt .films{position:relative;z-index:1}
+.opt{background-size:1080px 1440px;background-repeat:no-repeat}
+table td{padding-block:19px}
+#o1{background-image:url(art/yaseer.svg)}
+#o2{background-image:url(art/naqisna.svg)}
+#o2 .nm{font-size:370px!important;line-height:1.16;text-shadow:0 -17px 0 #0B0F0D,0 -21px 0 #00B354,0 -38px 0 #0B0F0D,0 -42px 0 #007A39,0 -59px 0 #0B0F0D,0 -63px 0 #00451F}
+#o3{background-image:url(art/duha.svg)}
+#o3 .nm{color:#FFF1DC;filter:drop-shadow(0 0 34px #ff9e1f88)}
+#o4{background-image:url(art/satr.svg)}
+#o4::before{content:"بعت ثلاث كراتين على أبو فهد";position:absolute;inset:664px 64px auto;height:124px;padding-inline:44px;border-radius:62px;background:#fff;box-shadow:0 26px 60px #33508f38,inset 0 0 0 3px #1F5BFF;font:600 36px/124px Alexandria;color:#0C1220}
+#o4::after{content:"٤٥٠ ريال";position:absolute;left:84px;top:684px;height:84px;padding-inline:34px;border-radius:42px;background:#1F5BFF;color:#fff;font:700 32px/84px Alexandria}
+#o9{background-image:url(art/masafa.svg)}
+#o9 .nm{font-size:226px!important}
+#o10{background-image:url(art/aadi.svg)}
+/* the part of the word that is under water: same word, cut along the same wave */
+#o10 .nm::after{content:"عادي";position:absolute;inset:0;color:#fff;clip-path:path("M-64 202q135-34 270 0t270 0 270 0 270 0V700H-64z")}
+#o10 .lead{color:#fff;margin-top:24px}
+#o11{background-image:url(art/mirzam.svg)}
+#o11 .nm{font-size:270px!important;margin:-40px 0 44px}
+#o12{background-image:url(art/qarqash.svg)}
+#o12 .nm{-webkit-text-stroke:20px #2A0A05;paint-order:stroke fill;color:#fff;transform:rotate(-5deg);margin:34px 0 -40px}
+#o5{background-image:url(art/daqqa.webp);background-size:1080px auto;background-position:0 520px}
+#o5 .nm{margin-top:14px}
+#o6{background-image:url(art/gaddaha.webp);background-size:1080px auto;background-position:0  74px}
+#o6 .nm{font-size:290px!important}
+#o7{background-image:url(art/samel.webp);background-size:1080px auto;background-position:0 470px}
+#o7 .nm{margin-top:-20px}
+#o8{background-image:url(art/zebag-word.webp),url(art/zebag.webp);background-size:760px auto,1080px auto;background-position:325px 92px,0 566px}
+#o8 .nm{font-size:620px!important;line-height:.76;margin:0 0 10px;color:transparent}
+.cv h1{margin-bottom:26px}

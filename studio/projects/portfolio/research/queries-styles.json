@@ -1,0 +1,327 @@
+{
+ "keep": 10,
+ "floor": 40000,
+ "lanes": [
+  {
+   "id": "n-shape",
+   "name": "أشكال تتحول",
+   "find": [
+    {
+     "q": "ordinary folk animation"
+    },
+    {
+     "q": "google brand film 2d animation"
+    },
+    {
+     "q": "headspace animation brand"
+    },
+    {
+     "q": "slack asana dropbox brand animation film"
+    }
+   ]
+  },
+  {
+   "id": "n-sport",
+   "name": "جرافيك رياضي",
+   "find": [
+    {
+     "q": "fifa world cup 2026 official look animation"
+    },
+    {
+     "q": "champions league opening titles"
+    },
+    {
+     "q": "دوري روشن السعودي برومو"
+    },
+    {
+     "q": "euro 2024 broadcast graphics opening"
+    }
+   ]
+  },
+  {
+   "id": "n-sport2",
+   "name": "رياضي ٢",
+   "find": [
+    {
+     "q": "nba nfl motion graphics opening package"
+    },
+    {
+     "q": "olympics paris 2024 motion graphics identity"
+    },
+    {
+     "q": "moto gp opening titles"
+    },
+    {
+     "q": "esports world cup opening titles"
+    }
+   ]
+  },
+  {
+   "id": "n-ui",
+   "name": "واجهات",
+   "find": [
+    {
+     "q": "introducing linear notion launch film"
+    },
+    {
+     "q": "apple liquid glass introduction"
+    },
+    {
+     "q": "figma config launch film"
+    },
+    {
+     "q": "google material design 3 expressive film"
+    },
+    {
+     "q": "introducing apple intelligence film"
+    }
+   ]
+  },
+  {
+   "id": "n-ui2",
+   "name": "واجهات ٢",
+   "find": [
+    {
+     "q": "stripe launch film"
+    },
+    {
+     "q": "spotify wrapped 2026 film"
+    },
+    {
+     "q": "airbnb summer release animation"
+    },
+    {
+     "q": "revolut app commercial animation"
+    }
+   ]
+  },
+  {
+   "id": "n-world",
+   "name": "عالم فيكتور",
+   "find": [
+    {
+     "q": "kurzgesagt"
+    },
+    {
+     "q": "ted ed animation"
+    },
+    {
+     "q": "vector animated brand film space city"
+    }
+   ]
+  },
+  {
+   "id": "e-explode",
+   "name": "تفكيك",
+   "find": [
+    {
+     "q": "iphone 17 pro official film apple"
+    },
+    {
+     "q": "nothing phone reveal film"
+    },
+    {
+     "q": "apple watch ultra introducing film"
+    },
+    {
+     "q": "nike air max 3d animation film"
+    }
+   ]
+  },
+  {
+   "id": "e-explode2",
+   "name": "تفكيك ٢",
+   "find": [
+    {
+     "q": "rolex watch official animation movement"
+    },
+    {
+     "q": "car engine 3d animation exploded commercial"
+    },
+    {
+     "q": "sony headphones official product film"
+    },
+    {
+     "q": "dji official product film"
+    }
+   ]
+  },
+  {
+   "id": "e-fooh",
+   "name": "عملاق بالشارع",
+   "find": [
+    {
+     "q": "maybelline mascara train cgi"
+    },
+    {
+     "q": "jacquemus bags bus paris cgi"
+    },
+    {
+     "q": "3d anamorphic billboard"
+    },
+    {
+     "q": "burj khalifa cgi ad giant"
+    }
+   ]
+  },
+  {
+   "id": "e-chrome",
+   "name": "كروم",
+   "find": [
+    {
+     "q": "liquid metal 3d loop satisfying"
+    },
+    {
+     "q": "chrome heart y2k 3d visualizer"
+    },
+    {
+     "q": "glass refraction 3d loop animation"
+    },
+    {
+     "q": "ferrofluid 3d animation"
+    }
+   ]
+  },
+  {
+   "id": "e-chrome2",
+   "name": "كروم ٢",
+   "find": [
+    {
+     "q": "metallic 3d logo reveal luxury"
+    },
+    {
+     "q": "iridescent bubble 3d animation loop"
+    },
+    {
+     "q": "3d abstract brand film nike"
+    },
+    {
+     "q": "liquid gold 3d animation"
+    }
+   ]
+  },
+  {
+   "id": "e-chain",
+   "name": "سلسلة",
+   "find": [
+    {
+     "q": "honda cog commercial"
+    },
+    {
+     "q": "domino 3d simulation"
+    },
+    {
+     "q": "marble machine 3d animation"
+    },
+    {
+     "q": "c4d4u"
+    },
+    {
+     "q": "rube goldberg commercial"
+    }
+   ]
+  },
+  {
+   "id": "g-mix",
+   "name": "وجه وجرافيك",
+   "find": [
+    {
+     "q": "nike rip the script"
+    },
+    {
+     "q": "adidas world cup 2026 film"
+    },
+    {
+     "q": "beats by dre commercial"
+    },
+    {
+     "q": "puma commercial 2026"
+    },
+    {
+     "q": "levis commercial people"
+    }
+   ]
+  },
+  {
+   "id": "g-cine",
+   "name": "وجه سينمائي",
+   "find": [
+    {
+     "q": "apple holiday film"
+    },
+    {
+     "q": "saudi national day film faces"
+    },
+    {
+     "q": "johnnie walker keep walking film"
+    },
+    {
+     "q": "volvo commercial emotional"
+    },
+    {
+     "q": "إعلان ساب بنك"
+    }
+   ]
+  },
+  {
+   "id": "g-funny",
+   "name": "كوميديا",
+   "find": [
+    {
+     "q": "skittles commercial"
+    },
+    {
+     "q": "liquid death commercial"
+    },
+    {
+     "q": "إعلان شاورمر"
+    },
+    {
+     "q": "إعلان مايسترو بيتزا"
+    },
+    {
+     "q": "إعلان جاهز كوميدي"
+    }
+   ]
+  },
+  {
+   "id": "g-fash",
+   "name": "أزياء",
+   "find": [
+    {
+     "q": "jacquemus"
+    },
+    {
+     "q": "loewe campaign film"
+    },
+    {
+     "q": "miu miu campaign film"
+    },
+    {
+     "q": "prada campaign film 2026"
+    },
+    {
+     "q": "بخور عطور عبايات فيلم"
+    }
+   ]
+  },
+  {
+   "id": "g-portrait",
+   "name": "بورتريه ألوان",
+   "find": [
+    {
+     "q": "portrait color gel music video"
+    },
+    {
+     "q": "dove real beauty film"
+    },
+    {
+     "q": "google pixel real tone film"
+    },
+    {
+     "q": "fenty beauty commercial"
+    }
+   ]
+  }
+ ]
+}

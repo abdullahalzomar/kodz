@@ -15,12 +15,13 @@
 
 اكتب لكلود `/kodz` ومعه المطلوب، مثل: `/kodz كمّل معرض الأعمال` أو `/kodz إعلان لمطعم شاورما`. المدير يوزّع الشغل، ويرسل لك نتيجة كل خطوة، وينتظر اختيارك.
 
-الموظفون في `.claude/agents/`: المسوّق، الباحث، الكاتب، المصمم، المحرك، المراجع. ومراجعهم في `agent/`: `brand.md` للاستوديو وقراراتك، و`styles.md` لمكتبة الستايلات.
+مساعد هو المدير. وفريقه في `.claude/agents/`: نديم المسوّق، راصد الباحث، بيان الكاتب، بديع المصمم، رعد المحرك، حازم المراجع. نادِ أي واحد باسمه. ومراجعهم في `agent/`: `brand.md` للاستوديو وقراراتك، و`styles.md` لمكتبة الستايلات.
 
 ```bash
 npm run collect -- portfolio            # يجمع مراجع وصور حسب research/queries.json
 npm run deck -- portfolio options.json  # يحوّل الملف إلى PDF بمقاس الجوال، وأضف --png للصور
-npm run board -- madous --film smash    # ستوري بورد: PDF وPNG ومسودة MP4 بالتوقيت
+python3 projects/portfolio/art/draw.py  # يعيد رسم صور البراندات، وبجانبه render.py (Blender) وchrome.py
+npm run board -- naqisna --film goal    # ستوري بورد: PDF وPNG ومسودة MP4 بالتوقيت
 ```
 
 مشاريع العملاء ابدأ اسمها بـ `client-`، فلا تدخل المستودع العام.

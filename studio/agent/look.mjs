@@ -12,7 +12,7 @@ export const h = t => String(t ?? '').replace(/[&<>"]/g, c => `&#${c.charCodeAt(
 export const logo = '<svg class="lg" viewBox="0 0 206 56"><path d="M6 52V4M38 5L10 28L39 51M72 8A20 20 0 1 1 71.9 8H73M108 48V8H122A20 20 0 0 1 122 48H104M160 8H196L164 48H202"/></svg>';
 
 const face = (fam, f, w) => `@font-face{font-family:'${fam}';font-weight:${w};src:url(${pathToFileURL(f).href})}`, disp = join(ROOT, 'fonts/display');
-// Alexandria for reading, and the display faces by file name: aref-ruqaa, lalezar, kufam, rakkas, jomhuria, baloo-bhaijaan-2, marhey, reem-kufi
+// Alexandria for reading, and the display faces by file name: aref-ruqaa, lalezar, kufam, rakkas, jomhuria, baloo-bhaijaan-2, marhey, reem-kufi, changa, el-messiri
 export const fonts = [400, 500, 700, 800].map(w => face('Alexandria', join(ROOT, `fonts/Alexandria-${w}.ttf`), w)).join('')
   + readdirSync(disp).filter(f => f.endsWith('.woff2')).map(f => face(f.split('-arabic')[0], join(disp, f), '100 900')).join('');
 

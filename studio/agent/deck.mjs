@@ -72,10 +72,10 @@ const kinds = {
   text: p => page(`<h2>${h(p.title)}</h2>${p.text ? `<p class="lead">${h(p.text)}</p>` : ''}${p.items ? items(p.items, p.cls) : ''}${p.quote ? p.quote.map(q => `<blockquote><h3>${h(q.h)}</h3><p>${h(q.p).replace(/\n/g, '<br>')}</p></blockquote>`).join('') : ''}${strip(p)}${p.note ? `<p class="note">${h(p.note)}</p>` : ''}`, p),
   wall: p => page(`<h2>${h(p.title)}</h2><p class="lead">${h(p.text)}</p>${wall(p.refs, inner, p.wall || 760)}${credits(p.refs)}${p.items ? `<div style="margin-top:34px">${items(p.items, p.cls)}</div>` : ''}`, p),
   table: p => page(`<h2>${h(p.title)}</h2>${p.text ? `<p class="lead">${h(p.text)}</p>` : ''}<table><tr>${p.cols.map(c => `<th>${h(c)}</th>`).join('')}</tr>${p.rows.map(r => `<tr class="${r.pick ? 'pk' : ''}">${(r.cells || r).map(c => `<td>${h(c)}</td>`).join('')}</tr>`).join('')}</table>${strip(p)}${p.note ? `<p class="note">${h(p.note)}</p>` : ''}`, p),
-  // one candidate: what it is and its films, then everything we looked at for it
-  option: p => page(`<div class="op"><p class="tag"><b>${p.n}</b>${h(p.sector)}</p><div class="nm" style="font-family:'${p.font}',Alexandria;font-size:${p.size || 300}px">${h(p.name)}</div><p class="lead">${h(p.pitch)}</p>
-    <h3 class="st">${h(p.style)}</h3><div class="films">${p.films.map((f, j) => `<div><b>${ar(j + 1)}</b><div><h3>${h(f.h)}</h3><p>${h(f.p)}</p></div></div>`).join('')}</div></div>`, { palette: p.palette, id: `o${++nth}`, cls: 'opt', foot: `${p.name}، تصوّر أولي` })
-    + page(`${wall(p.refs, inner, p.wall || 690)}${credits(p.refs)}<div class="why">${p.why.map(x => `<div><h3>${h(x.h)}</h3><p>${h(x.p)}</p></div>`).join('')}</div>`, { palette: p.palette, cls: 'opt2', foot: `${p.name}، التغذية البصرية` })
+  // one candidate, two pages: the famous style with everything we looked at, then the invented brand that wears it and its films
+  option: p => page(`<p class="tag"><b>${p.n}</b>${h(p.type)}</p><h2 class="sn">${h(p.style)}</h2><p class="lead">${h(p.what)}</p>${wall(p.refs, inner, p.wall || 690)}${credits(p.refs)}<div class="why">${p.why.map(x => `<div><h3>${h(x.h)}</h3><p>${h(x.p)}</p></div>`).join('')}</div>`, { palette: p.palette, cls: 'opt2', foot: `الستايل ${p.n}: ${p.style}` })
+    + page(`<div class="op"><p class="tag"><b>${p.n}</b>${h(p.sector)}</p><div class="nm" style="font-family:'${p.font}',Alexandria;font-size:${p.size || 300}px">${h(p.name)}</div><p class="lead">${h(p.pitch)}</p>
+    <div class="films">${p.films.map((f, j) => `<div><b>${ar(j + 1)}</b><div><h3>${h(f.h)}</h3><p>${h(f.p)}</p></div></div>`).join('')}</div></div>`, { palette: p.palette, id: `o${++nth}`, cls: 'opt', foot: `${p.name.replace(/ـ/g, '')}، براند وهمي` })
 };
 const html = join(dir, `.${basename(file, '.json')}.html`);
 writeFileSync(html, `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>${h(d.title)}</title><style>
@@ -102,6 +102,7 @@ div+.note{margin-top:0}table{border-collapse:collapse;width:100%;font-size:26px;
 .op{display:flex;flex-direction:column;height:100%}.tag{font-weight:500;font-size:27px;display:flex;align-items:center;gap:16px}.tag b{background:var(--a);color:var(--bg);width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:30px}
 .nm{color:var(--a);line-height:1.32;margin:0 0 -8px;white-space:nowrap}.st{font-size:34px;margin:6px 0 20px;color:var(--b)}
 .films{display:flex;flex-direction:column;margin-top:auto;padding-bottom:14px}.films>div{display:flex;gap:28px;border-top:3px solid var(--fg);padding:20px 0 24px}.films>div>b{font-size:58px;line-height:1;color:var(--a);font-weight:800;min-width:44px;padding-top:4px}.films h3{font-size:36px}.films p{font-size:27px;line-height:1.65}
+.sn{font-size:58px;margin:10px 0 4px}.opt2 .lead{font-size:29px;margin-bottom:20px}.opt2 .tag{font-size:24px}.opt2 .tag b{width:48px;height:48px;font-size:26px}
 .why{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;margin-top:24px}.why h3{font-size:27px;color:var(--b)}.why p{font-size:23.5px;line-height:1.65}
 ${existsSync(src.replace(/json$/, 'css')) ? readFileSync(src.replace(/json$/, 'css'), 'utf8') : ''}</style>${filters}${d.pages.map(p => { if (!kinds[p.kind]) die(`نوع صفحة غير معروف: ${p.kind}`); return kinds[p.kind](p); }).join('')}</html>`);
 const pdf = src.replace(/\.json$/, '.pdf');
