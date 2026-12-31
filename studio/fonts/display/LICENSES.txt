@@ -1,0 +1,9 @@
+== aref-ruqaa: Copyright 2015-2020 The Aref Ruqaa Project Authors (https://github.com/alif-type/aref-ruqaa), with Reserved Font Name EURM10.
+== lalezar: Copyright 2015 The Lalezar Project Authors (https://github.com/BornaIz/Lalezar)
+== kufam: Copyright 2019 The Kufam Project Authors (https://github.com/originaltype/kufam)
+== rakkas: Copyright 2016 Zeynep Akay
+== jomhuria: Copyright 2015 KB-Studio (www.k-b-studio.com|tarobish@gmail.com). Copyright 2015 Lasse Fister (lasse@graphicore.de). Copyright 2015 Sorkin Type Co (www.sorkintype.com). Copyright 2010-2015 Khaled Hosny (khaledhosny@eglug.org).
+== baloo-bhaijaan-2: ﻿Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
+== marhey: Copyright 2022 The Marhey Project Authors (https://github.com/namelatype/Marhey)
+== reem-kufi: Copyright 2015-2022 The Reem Kufi Project Authors (https://github.com/aliftype/reem-kufi), with Reserved Font Name "Josefin Sans".
+كلها برخصة SIL Open Font License 1.1: https://openfontlicense.org

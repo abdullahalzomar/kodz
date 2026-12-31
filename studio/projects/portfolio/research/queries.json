@@ -1,0 +1,99 @@
+{
+ "keep": 10,
+ "floor": 15000,
+ "lanes": [
+  {
+   "id": "x-soda",
+   "name": "مشروبات 3D",
+   "find": [
+    {
+     "q": "soda can 3d animation commercial"
+    },
+    {
+     "q": "juice commercial 3d animation splash"
+    },
+    {
+     "q": "fanta sprite animated ad"
+    }
+   ]
+  },
+  {
+   "id": "x-felt",
+   "name": "لباد ودمى",
+   "find": [
+    {
+     "q": "felt stop motion animation"
+    },
+    {
+     "q": "puppet stop motion christmas ad 2026",
+     "when": "year"
+    },
+    {
+     "q": "wool felt stop motion commercial"
+    }
+   ]
+  },
+  {
+   "id": "x-paper",
+   "name": "ورق وقص",
+   "find": [
+    {
+     "q": "paper craft stop motion commercial"
+    },
+    {
+     "q": "paper cut animation ad brand"
+    },
+    {
+     "q": "papercraft animation short film"
+    }
+   ]
+  },
+  {
+   "id": "x-hand",
+   "name": "رسم يدوي",
+   "find": [
+    {
+     "q": "hand drawn animation fashion film"
+    },
+    {
+     "q": "frame by frame animation brand film"
+    },
+    {
+     "q": "watercolor ink animation short"
+    }
+   ]
+  },
+  {
+   "id": "x-type",
+   "name": "كتابة",
+   "find": [
+    {
+     "q": "typography motion design brand film"
+    },
+    {
+     "q": "apple don't blink ad"
+    },
+    {
+     "q": "spotify wrapped motion design"
+    }
+   ]
+  },
+  {
+   "id": "x-smash",
+   "name": "طين وأكل",
+   "find": [
+    {
+     "q": "clay stop motion burger"
+    },
+    {
+     "q": "claymation food animation"
+    },
+    {
+     "q": "stop motion food commercial",
+     "sort": "views"
+    }
+   ]
+  }
+ ],
+ "sites": []
+}

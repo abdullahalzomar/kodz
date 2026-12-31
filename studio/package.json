@@ -13,7 +13,10 @@
     "snap": "node scripts/hf.mjs snapshot",
     "render": "node scripts/hf.mjs render",
     "cut": "node scripts/cut.mjs",
-    "deliver": "node scripts/deliver.mjs"
+    "deliver": "node scripts/deliver.mjs",
+    "collect": "node agent/collect.mjs",
+    "deck": "node agent/deck.mjs",
+    "board": "node agent/board.mjs"
   },
   "dependencies": {
     "gsap": "3.15.1",

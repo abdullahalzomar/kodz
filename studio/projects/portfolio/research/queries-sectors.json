@@ -1,0 +1,211 @@
+{
+ "keep": 9,
+ "floor": 3000,
+ "lanes": [
+  {
+   "id": "s-oud",
+   "name": "قطاع العطور والعود",
+   "find": [
+    {
+     "q": "إعلان عطر سعودي"
+    },
+    {
+     "q": "إعلان عود وبخور"
+    },
+    {
+     "q": "arabian oud commercial"
+    },
+    {
+     "q": "perfume commercial cinematic macro",
+     "sort": "views"
+    }
+   ]
+  },
+  {
+   "id": "s-burger",
+   "name": "قطاع المطاعم السريعة",
+   "find": [
+    {
+     "q": "إعلان البيك"
+    },
+    {
+     "q": "إعلان مطعم برجر سعودي"
+    },
+    {
+     "q": "إعلان هرفي كودو"
+    },
+    {
+     "q": "burger commercial animation",
+     "sort": "views"
+    }
+   ]
+  },
+  {
+   "id": "s-fintech",
+   "name": "قطاع التطبيقات المالية",
+   "find": [
+    {
+     "q": "إعلان stc bank"
+    },
+    {
+     "q": "إعلان تابي تمارا"
+    },
+    {
+     "q": "إعلان بنك رقمي سعودي",
+     "when": "year"
+    },
+    {
+     "q": "fintech app motion graphics commercial"
+    }
+   ]
+  },
+  {
+   "id": "s-dates",
+   "name": "قطاع التمور والحلا",
+   "find": [
+    {
+     "q": "إعلان تمور سعودي"
+    },
+    {
+     "q": "إعلان حلويات باتيل تمر"
+    },
+    {
+     "q": "bateel dates commercial"
+    },
+    {
+     "q": "chocolate commercial animation"
+    }
+   ]
+  },
+  {
+   "id": "s-energy",
+   "name": "قطاع المشروبات والقيمنق",
+   "find": [
+    {
+     "q": "red bull animated cartoon ad",
+     "sort": "views"
+    },
+    {
+     "q": "energy drink anime commercial"
+    },
+    {
+     "q": "esports world cup riyadh trailer"
+    },
+    {
+     "q": "إعلان مشروب طاقة"
+    }
+   ]
+  },
+  {
+   "id": "s-delivery",
+   "name": "قطاع التوصيل",
+   "find": [
+    {
+     "q": "إعلان جاهز توصيل"
+    },
+    {
+     "q": "إعلان هنقرستيشن"
+    },
+    {
+     "q": "إعلان كيتا نينجا توصيل السعودية",
+     "when": "year"
+    },
+    {
+     "q": "delivery app animated commercial"
+    }
+   ]
+  },
+  {
+   "id": "s-fashion",
+   "name": "قطاع الأزياء والعبايات",
+   "find": [
+    {
+     "q": "إعلان عبايات"
+    },
+    {
+     "q": "إعلان ثوب سعودي"
+    },
+    {
+     "q": "hermes animation illustration"
+    },
+    {
+     "q": "fashion brand animated film loewe gucci"
+    }
+   ]
+  },
+  {
+   "id": "s-realestate",
+   "name": "قطاع العقار",
+   "find": [
+    {
+     "q": "إعلان روشن"
+    },
+    {
+     "q": "إعلان مشروع عقاري سعودي",
+     "when": "year"
+    },
+    {
+     "q": "real estate 3d animation commercial"
+    }
+   ]
+  },
+  {
+   "id": "s-kids",
+   "name": "قطاع الأطفال والألبان",
+   "find": [
+    {
+     "q": "إعلان المراعي",
+     "sort": "views"
+    },
+    {
+     "q": "إعلان نادك السعودية"
+    },
+    {
+     "q": "milk animated commercial",
+     "sort": "views"
+    }
+   ]
+  },
+  {
+   "id": "g-agency",
+   "name": "كيف تجيب الاستوديوهات عملاء",
+   "find": [
+    {
+     "q": "how to get motion design clients",
+     "when": "year",
+     "sort": "views"
+    },
+    {
+     "q": "كيف تجيب عملاء موشن جرافيك"
+    },
+    {
+     "q": "design agency get clients",
+     "when": "year",
+     "sort": "views"
+    },
+    {
+     "q": "spec ad got hired"
+    }
+   ]
+  },
+  {
+   "id": "g-spec",
+   "name": "إعلانات تصورية نجحت",
+   "find": [
+    {
+     "q": "spec commercial viral",
+     "sort": "views"
+    },
+    {
+     "q": "concept ad student spec went viral"
+    },
+    {
+     "q": "spec ad animation",
+     "kind": "shorts",
+     "sort": "views"
+    }
+   ]
+  }
+ ],
+ "sites": []
+}

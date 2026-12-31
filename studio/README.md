@@ -11,6 +11,20 @@
 
 يحتاج Node 22.19 أو أحدث، وffmpeg، وChrome. Blender يحتاج Python 3.13.
 
+## الموظفين
+
+اكتب لكلود `/kodz` ومعه المطلوب، مثل: `/kodz كمّل معرض الأعمال` أو `/kodz إعلان لمطعم شاورما`. المدير يوزّع الشغل، ويرسل لك نتيجة كل خطوة، وينتظر اختيارك.
+
+الموظفون في `.claude/agents/`: المسوّق، الباحث، الكاتب، المصمم، المحرك، المراجع. ومراجعهم في `agent/`: `brand.md` للاستوديو وقراراتك، و`styles.md` لمكتبة الستايلات.
+
+```bash
+npm run collect -- portfolio            # يجمع مراجع وصور حسب research/queries.json
+npm run deck -- portfolio options.json  # يحوّل الملف إلى PDF بمقاس الجوال، وأضف --png للصور
+npm run board -- madous --film smash    # ستوري بورد: PDF وPNG ومسودة MP4 بالتوقيت
+```
+
+مشاريع العملاء ابدأ اسمها بـ `client-`، فلا تدخل المستودع العام.
+
 ## السكربت
 
 اكتب لكلود `/script` ومعه المنتج والمنصة والمدة. يقترح الفكرة ويكتب المشاهد في `projects/ad/script.json`، ثم:
@@ -88,4 +102,4 @@ npm run deliver -- ad --loop 2-9.6 --master
 
 ## الرخص
 
-Alexandria برخصة OFL، وHyperFrames برخصة Apache 2.0، وGSAP برخصته المجانية.
+Alexandria وخطوط `fonts/display/` برخصة OFL، وHyperFrames برخصة Apache 2.0، وGSAP برخصته المجانية.

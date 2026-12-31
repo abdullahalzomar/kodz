@@ -15,3 +15,14 @@ projects/*/assets/3d.mp4
 projects/*/assets/mix.wav
 __pycache__/
 projects/*/assets/*.mp4
+# مخرجات الأجنت: مراجع لأصحابها وشغل ما انعتمد
+projects/*/research/*
+!projects/*/research/queries*.json
+projects/*/boards/*/*.png
+projects/*/boards/*/*.pdf
+projects/*/boards/*/*.mp4
+# ملفات العرض: الـPDF يتولّد من json، وخطة جلب العملاء خاصة فيك
+projects/portfolio/*.pdf
+projects/portfolio/*/*.png
+projects/*/clients*
+projects/client-*/
