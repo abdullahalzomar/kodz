@@ -1,0 +1,262 @@
+{
+ "keep": 14,
+ "floor": 20000,
+ "lanes": [
+  {
+   "id": "used",
+   "name": "سوق المستعمل",
+   "find": [
+    {
+     "q": "اعلان حراج تطبيق"
+    },
+    {
+     "q": "اعلان تطبيق بيع المستعمل السعودية"
+    },
+    {
+     "q": "Vinted ad",
+     "sort": "views"
+    },
+    {
+     "q": "OLX commercial",
+     "sort": "views"
+    },
+    {
+     "q": "eBay refurbished commercial",
+     "sort": "views"
+    }
+   ]
+  },
+  {
+   "id": "pitch",
+   "name": "تطبيقات ولاعبين كرة",
+   "find": [
+    {
+     "q": "اعلان تطبيق حجز ملاعب كرة قدم"
+    },
+    {
+     "q": "sunday league football ad funny",
+     "sort": "views"
+    },
+    {
+     "q": "five a side football commercial",
+     "sort": "views"
+    },
+    {
+     "q": "Nike football neighborhood ad",
+     "sort": "views"
+    }
+   ]
+  },
+  {
+   "id": "solar",
+   "name": "طاقة شمسية",
+   "find": [
+    {
+     "q": "اعلان طاقة شمسية للمنازل السعودية"
+    },
+    {
+     "q": "solar panels home commercial",
+     "sort": "views"
+    },
+    {
+     "q": "solar energy animated ad explainer",
+     "sort": "views"
+    },
+    {
+     "q": "Tesla solar roof ad",
+     "sort": "views"
+    }
+   ]
+  },
+  {
+   "id": "books",
+   "name": "حسابات ومحلات",
+   "find": [
+    {
+     "q": "اعلان برنامج محاسبة قيود"
+    },
+    {
+     "q": "اعلان دفترة فواتير"
+    },
+    {
+     "q": "QuickBooks commercial",
+     "sort": "views"
+    },
+    {
+     "q": "Square small business ad",
+     "sort": "views"
+    },
+    {
+     "q": "Xero ad",
+     "sort": "views"
+    }
+   ]
+  },
+  {
+   "id": "watch",
+   "name": "ساعات",
+   "find": [
+    {
+     "q": "mechanical watch commercial",
+     "sort": "views"
+    },
+    {
+     "q": "Rolex ad film",
+     "sort": "views"
+    },
+    {
+     "q": "Hermes watch film",
+     "sort": "views"
+    },
+    {
+     "q": "اعلان ساعات فخمة"
+    },
+    {
+     "q": "Swatch ad",
+     "sort": "views"
+    }
+   ]
+  },
+  {
+   "id": "cover",
+   "name": "تأمين",
+   "find": [
+    {
+     "q": "اعلان تأمين سيارات السعودية"
+    },
+    {
+     "q": "اعلان التعاونية للتأمين"
+    },
+    {
+     "q": "Allstate mayhem commercial",
+     "sort": "views"
+    },
+    {
+     "q": "funny insurance commercial",
+     "sort": "views"
+    },
+    {
+     "q": "Thai insurance ad",
+     "sort": "views"
+    }
+   ]
+  },
+  {
+   "id": "shades",
+   "name": "نظارات",
+   "find": [
+    {
+     "q": "sunglasses commercial",
+     "sort": "views"
+    },
+    {
+     "q": "Ray-Ban ad film",
+     "sort": "views"
+    },
+    {
+     "q": "Gentle Monster film",
+     "sort": "views"
+    },
+    {
+     "q": "Oakley ad",
+     "sort": "views"
+    },
+    {
+     "q": "اعلان نظارات شمسية"
+    }
+   ]
+  },
+  {
+   "id": "bus",
+   "name": "باصات وسفر",
+   "find": [
+    {
+     "q": "اعلان نقل حافلات السعودية سابتكو"
+    },
+    {
+     "q": "bus travel commercial emotional",
+     "sort": "views"
+    },
+    {
+     "q": "train travel ad emotional",
+     "sort": "views"
+    },
+    {
+     "q": "going home ad film",
+     "sort": "views"
+    }
+   ]
+  },
+  {
+   "id": "water",
+   "name": "مياه",
+   "find": [
+    {
+     "q": "اعلان مياه السعودية"
+    },
+    {
+     "q": "اعلان نوفا مياه"
+    },
+    {
+     "q": "Liquid Death commercial",
+     "sort": "views"
+    },
+    {
+     "q": "bottled water commercial funny",
+     "sort": "views"
+    },
+    {
+     "q": "Evian ad",
+     "sort": "views"
+    }
+   ]
+  },
+  {
+   "id": "shemagh",
+   "name": "شماغ",
+   "find": [
+    {
+     "q": "اعلان شماغ"
+    },
+    {
+     "q": "اعلان شماغ البسام"
+    },
+    {
+     "q": "اعلان شماغ العيد",
+     "sort": "views",
+     "when": "year"
+    },
+    {
+     "q": "اعلان غترة وثوب"
+    },
+    {
+     "q": "تشخيصة شماغ"
+    }
+   ]
+  },
+  {
+   "id": "chips",
+   "name": "شبس",
+   "find": [
+    {
+     "q": "اعلان شبس السعودية"
+    },
+    {
+     "q": "اعلان ليز"
+    },
+    {
+     "q": "Doritos super bowl commercial",
+     "sort": "views"
+    },
+    {
+     "q": "Pringles commercial",
+     "sort": "views"
+    },
+    {
+     "q": "chips crunch commercial loud",
+     "sort": "views"
+    }
+   ]
+  }
+ ]
+}
