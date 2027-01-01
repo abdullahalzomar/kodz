@@ -1,4 +1,4 @@
-// A small film renderer on three.js. A film gives { scene, set(t), cam(t) -> { p, g, roll, lens, focus, ap, shift }, bloom, fade(t), tilt? }: tilt blurs the top and bottom of the picture, like a photographed miniature; keep = [x, y, half width, half height] stays sharp.
+// A small film renderer on three.js. A film gives { scene, set(t), cam(t) -> { p, g, roll, lens, focus, ap, shift, shiftX }, hud?(camera, t) for pictures inside the picture, bloom, fade(t), tilt? }: tilt blurs the top and bottom of the picture, like a photographed miniature; keep = [x, y, half width, half height] stays sharp.
 // Every frame averages several passes at slightly different moments, lens positions and light positions: motion blur, depth of field, soft shadows and clean edges.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -61,7 +61,7 @@ const frame = (film, t, dt, N, raw) => {
   for (let i = 0; i < N; i++) {
     const s = t + dt * .5 * ((i + .5) / N - .5), a = i * 2.39996, q = Math.sqrt((i + .5) / N), c = film.cam(s); film.set(s, cos(a) * q, sin(a) * q);
     camera.fov = 2 * Math.atan(18 / c.lens) * 180 / pi; camera.updateProjectionMatrix();
-    place(camera, [c.p, c.g, c.roll || 0], q * c.ap * cos(a), q * c.ap * sin(a), c.focus); camera.setViewOffset(W, H, (i * .618 % 1) - .5, (i * .382 % 1) - .5 + (c.shift || 0) * H, W, H); film.hud?.(camera, s);
+    place(camera, [c.p, c.g, c.roll || 0], q * c.ap * cos(a), q * c.ap * sin(a), c.focus); camera.setViewOffset(W, H, (i * .618 % 1) - .5 + (c.shiftX || 0) * W, (i * .382 % 1) - .5 + (c.shift || 0) * H, W, H); film.hud?.(camera, s);
     R.setRenderTarget(tmp); R.setClearColor(0, 1); R.clear(); R.render(film.scene, camera); sumM.uniforms.a.value = tmp.texture; full(sumM, acc);
   }
   const bl = (s, d, x, y, c) => { blurM.uniforms.a.value = s.texture; blurM.uniforms.d.value.set(x, y); blurM.uniforms.c.value = c; full(blurM, d); };

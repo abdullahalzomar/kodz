@@ -1,5 +1,6 @@
 // A film is one file, projects/<project>/films/<film>.js, that draws any moment: export const dur, fps, draw(t) on a 2D canvas,
 // or dur, fps, build() -> a three.js film for scripts/kit.js, with over(t) for what is written on top of it.
+// passes, a number or passes(t), asks for more accumulation where things move fast.
 // stills(file, times, name => path) saves full-size frames, movie(file, out, {h, fps, blur, wav}) renders it, four pages at a time.
 // node engine/film.mjs <project> <film> at 0,1.5,3     -> films/.<film>/sheet.png, to look at while drawing
 // node engine/film.mjs <project> <film> look|draft|final    -> films/.<film>/<film>.mp4
@@ -15,7 +16,7 @@ import { exec, fonts } from '../agent/look.mjs';
 const g = execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim();
 const { chromium } = createRequire(existsSync(join(g, 'playwright')) ? g + '/' : import.meta.url)('playwright');
 
-const run3 = `import * as K from ${JSON.stringify(join(ROOT, 'scripts/kit.js'))};import * as L from ${JSON.stringify(join(ROOT, 'engine/l2.js'))};let m,a,x;const {w,h,n}=window.Q;window.setup=async()=>{await Promise.all([...document.fonts].map(f=>f.load()));await document.fonts.ready;K.init(w,h);m=F.build();m.fade??=()=>1;a=L.mk(w,h);x=a.getContext('2d');return{dur:F.dur,fps:F.fps||30}};window.seek=t=>{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.drawImage(K.frame(m,t,1/(F.fps||30),Math.round(n*(F.passes||1)),1),0,0);x.setTransform(w/1080,0,0,w/1080,0,0);x.save();if(F.over)L.on(x,()=>F.over(t));x.restore();return a.toDataURL('image/jpeg',.94)};`;
+const run3 = `import * as K from ${JSON.stringify(join(ROOT, 'scripts/kit.js'))};import * as L from ${JSON.stringify(join(ROOT, 'engine/l2.js'))};let m,a,x;const {w,h,n}=window.Q;window.setup=async()=>{await Promise.all([...document.fonts].map(f=>f.load()));await document.fonts.ready;K.init(w,h);m=F.build();m.fade??=()=>1;a=L.mk(w,h);x=a.getContext('2d');return{dur:F.dur,fps:F.fps||30}};window.seek=t=>{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.drawImage(K.frame(m,t,1/(F.fps||30),Math.round(n*(typeof F.passes==='function'?F.passes(t):F.passes||1)),1),0,0);x.setTransform(w/1080,0,0,w/1080,0,0);x.save();if(F.over)L.on(x,()=>F.over(t));x.restore();return a.toDataURL('image/jpeg',.94)};`;
 async function open(file, blur = 1, ss = 1, q = { w: 1080, h: 1920, n: 10 }) {
   const dir = mkdtempSync(join(tmpdir(), 'film-')), js = join(dir, 'f.js');
   const solid = /export const build\b/.test(readFileSync(file, 'utf8'));
