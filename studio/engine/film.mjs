@@ -1,6 +1,6 @@
 // A film is one file, projects/<project>/films/<film>.js, that draws any moment: export const dur, fps, draw(t) on a 2D canvas,
 // or dur, fps, build() -> a three.js film for scripts/kit.js, with over(t) for what is written on top of it.
-// passes, a number or passes(t), asks for more accumulation where things move fast.
+// passes, a number or passes(t), asks for more accumulation where things move fast; shutter is how much of the frame stays open (.5, or 1 at 60 frames).
 // stills(file, times, name => path) saves full-size frames, movie(file, out, {h, fps, blur, wav}) renders it, four pages at a time.
 // node engine/film.mjs <project> <film> at 0,1.5,3     -> films/.<film>/sheet.png, to look at while drawing
 // node engine/film.mjs <project> <film> look|draft|final    -> films/.<film>/<film>.mp4
@@ -20,7 +20,7 @@ const run3 = `import * as K from ${JSON.stringify(join(ROOT, 'scripts/kit.js'))}
 async function open(file, blur = 1, ss = 1, q = { w: 1080, h: 1920, n: 10 }) {
   const dir = mkdtempSync(join(tmpdir(), 'film-')), js = join(dir, 'f.js');
   const text = readFileSync(file, 'utf8'), solid = /export const build\b/.test(text), heavy = solid || /export const load\b/.test(text);
-  await build({ stdin: { contents: solid ? `import * as F from ${JSON.stringify(file)};${run3}` : `import * as F from ${JSON.stringify(file)};import {film} from ${JSON.stringify(join(ROOT, 'engine/l2.js'))};window.HERE=${JSON.stringify(pathToFileURL(dirname(file)).href)};film(F.dur,F.draw,{fps:F.fps||30,load:F.load,mb:F.passes?(${blur}>1?F.passes:t=>Math.min(3,F.passes(t))):${blur},grain:F.grain??.05,ss:${ss}});window.fps=F.fps||30`, resolveDir: ROOT }, bundle: true, format: 'iife', loader: { '.json': 'json' }, outfile: js, logLevel: 'error' });
+  await build({ stdin: { contents: solid ? `import * as F from ${JSON.stringify(file)};${run3}` : `import * as F from ${JSON.stringify(file)};import {film} from ${JSON.stringify(join(ROOT, 'engine/l2.js'))};window.HERE=${JSON.stringify(pathToFileURL(dirname(file)).href)};film(F.dur,F.draw,{fps:F.fps||30,load:F.load,shutter:F.shutter??.5,mb:F.passes?(${blur}>1?F.passes:t=>Math.min(3,F.passes(t))):${blur},grain:F.grain??.05,ss:${ss}});window.fps=F.fps||30`, resolveDir: ROOT }, bundle: true, format: 'iife', loader: { '.json': 'json' }, outfile: js, logLevel: 'error' });
   const html = join(dir, 'f.html'); writeFileSync(html, `<!doctype html><meta charset="utf-8"><style>${fonts}</style><script>window.Q=${JSON.stringify(q)}</script><body>${'<span style="font-family:Alexandria">ن</span>'}<script src="f.js"></script>`);
   const open1 = () => chromium.launch({ args: ['--allow-file-access-from-files', ...(heavy ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [])] });
   // pages of one browser share one graphics process, so a 3D film opens a browser per core
