@@ -16,7 +16,7 @@ import { exec, fonts } from '../agent/look.mjs';
 const g = execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim();
 const { chromium } = createRequire(existsSync(join(g, 'playwright')) ? g + '/' : import.meta.url)('playwright');
 
-const run3 = `import * as K from ${JSON.stringify(join(ROOT, 'scripts/kit.js'))};import * as L from ${JSON.stringify(join(ROOT, 'engine/l2.js'))};let m,a,x;const {w,h,n}=window.Q;window.setup=async()=>{await Promise.all([...document.fonts].map(f=>f.load()));await document.fonts.ready;K.init(w,h);m=F.build();m.fade??=()=>1;a=L.mk(w,h);x=a.getContext('2d');return{dur:F.dur,fps:F.fps||30}};window.seek=t=>{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.drawImage(K.frame(m,t,1/(F.fps||30),Math.round(n*(typeof F.passes==='function'?F.passes(t):F.passes||1)),1),0,0);x.setTransform(w/1080,0,0,w/1080,0,0);x.save();if(F.over)L.on(x,()=>F.over(t));x.restore();return a.toDataURL('image/jpeg',.94)};`;
+const run3 = `import * as K from ${JSON.stringify(join(ROOT, 'scripts/kit.js'))};import * as L from ${JSON.stringify(join(ROOT, 'engine/l2.js'))};let m,a,x;const {w,h,n}=window.Q;window.setup=async()=>{await Promise.all([...document.fonts].map(f=>f.load()));await document.fonts.ready;K.init(w,h);m=await F.build();m.fade??=()=>1;a=L.mk(w,h);x=a.getContext('2d');return{dur:F.dur,fps:F.fps||30}};window.seek=t=>{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.drawImage(K.frame(m,t,1/(F.fps||30),Math.round(n*(typeof F.passes==='function'?F.passes(t):F.passes||1)),1),0,0);x.setTransform(w/1080,0,0,w/1080,0,0);x.save();if(F.over)L.on(x,()=>F.over(t));x.restore();return a.toDataURL('image/jpeg',.94)};`;
 async function open(file, blur = 1, ss = 1, q = { w: 1080, h: 1920, n: 10 }) {
   const dir = mkdtempSync(join(tmpdir(), 'film-')), js = join(dir, 'f.js');
   const solid = /export const build\b/.test(readFileSync(file, 'utf8'));
@@ -32,7 +32,7 @@ export async function stills(file, times, path, q) { const F = await open(file, 
 export async function movie(file, out, { h = 1920, fps, blur = 1, wav, crf = 18, n = 4 } = {}) {
   const F = await open(file, blur, 1, { w: Math.round(h * 9 / 16), h, n }), r = fps || F.fps, count = Math.round(F.dur * r), dir = mkdtempSync(join(tmpdir(), 'mov-'));
   await F.each(Array.from({ length: count }, (_, i) => i / r), (k, b) => writeFileSync(join(dir, `${String(k).padStart(5, '0')}.jpg`), b)); await F.close();
-  await exec('ffmpeg', ['-v', 'error', '-y', '-framerate', String(r), '-i', join(dir, '%05d.jpg'), ...(wav && existsSync(wav) ? ['-i', wav, '-af', 'lowpass=15000,alimiter=limit=0.7:level=false:attack=2:release=50', '-c:a', 'aac', '-b:a', '256k'] : []), '-vf', `scale=-2:${h}:out_color_matrix=bt709:out_range=tv,format=yuv420p`, '-c:v', 'libx264', '-preset', 'fast', '-crf', String(crf), '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-movflags', '+faststart', '-t', String(F.dur), out]);
+  await exec('ffmpeg', ['-v', 'error', '-y', '-framerate', String(r), '-i', join(dir, '%05d.jpg'), ...(wav && existsSync(wav) ? ['-i', wav, '-af', 'lowpass=13500,aresample=192000,alimiter=limit=0.7:level=false:attack=1:release=60,aresample=48000', '-c:a', 'aac', '-b:a', '320k'] : []), '-vf', `scale=-2:${h}:out_color_matrix=bt709:out_range=tv,format=yuv420p`, '-c:v', 'libx264', '-preset', 'fast', '-crf', String(crf), '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-movflags', '+faststart', '-t', String(F.dur), out]);
   rmSync(dir, { recursive: true }); return F.dur;
 }
 export const source = (name, film) => { const f = join(project(name), 'films', film + '.js'); if (!existsSync(f)) die(`ما فيه films/${film}.js`); return f; };
@@ -40,6 +40,6 @@ if (process.argv[1] && basename(process.argv[1]) === 'film.mjs') {
   const [, , name, film, mode, list = ''] = process.argv, f = source(name, film), dir = join(dirname(f), '.' + film); mkdirSync(dir, { recursive: true }); const t0 = Date.now(), wav = join(dir, 'mix.wav');
   if (mode === 'at') { const T = list.split(',').map(Number), c = Math.min(T.length, 6); await stills(f, T, k => join(dir, `s${k}.jpg`), { w: 540, h: 960, n: 3 });
     await exec('ffmpeg', ['-v', 'error', '-y', '-start_number', '0', '-i', join(dir, 's%d.jpg'), '-vf', `scale=${T.length <= 4 ? 540 : 400}:-1,tile=${c}x${Math.ceil(T.length / c)}:padding=8`, '-frames:v', '1', '-update', '1', join(dir, 'sheet.png')]); T.forEach((_, k) => rmSync(join(dir, `s${k}.jpg`))); console.log(join(dir, 'sheet.png')); }
-  else await movie(f, join(dir, `${film}.mp4`), mode === 'final' ? { wav, blur: 4, crf: 16, n: 8 } : mode === 'look' ? { wav, h: 960, crf: 24, fps: 15, n: 3 } : { wav, h: 1280, crf: 21 });
+  else await movie(f, join(dir, `${film}.mp4`), mode === 'final' ? { wav, blur: 4, crf: 16, n: +list || 8 } : mode === 'look' ? { wav, h: 960, crf: 24, fps: 15, n: 3 } : { wav, h: 1280, crf: 21 });
   console.log(((Date.now() - t0) / 1e3).toFixed(1) + 's');
 }
