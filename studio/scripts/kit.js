@@ -1,4 +1,4 @@
-// A small film renderer on three.js. A film gives { scene, set(t), cam(t) -> { p, g, roll, lens, focus, ap }, bloom, fade(t), tilt? }: tilt blurs the top and bottom of the picture, like a photographed miniature; keep = [x, y, half width, half height] stays sharp.
+// A small film renderer on three.js. A film gives { scene, set(t), cam(t) -> { p, g, roll, lens, focus, ap, shift }, bloom, fade(t), tilt? }: tilt blurs the top and bottom of the picture, like a photographed miniature; keep = [x, y, half width, half height] stays sharp.
 // Every frame averages several passes at slightly different moments, lens positions and light positions: motion blur, depth of field, soft shadows and clean edges.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -56,19 +56,19 @@ const init = (w, h) => {
 };
 const place = (c, [p, t, roll], ox, oy, focus) => { c.up.set(0, 0, 1); c.position.copy(p); c.lookAt(t); c.rotateZ(roll); if (ox || oy) { const d = c.getWorldDirection(V(0, 0, 0)), F = c.position.clone().addScaledVector(d, focus), q = c.quaternion.clone(), x = V(1, 0, 0).applyQuaternion(q), y = V(0, 1, 0).applyQuaternion(q); c.position.addScaledVector(x, ox).addScaledVector(y, oy); c.up.copy(y); c.lookAt(F); } c.updateMatrixWorld(); };
 
-const frame = (film, t, dt, N) => {
+const frame = (film, t, dt, N, raw) => {
   R.setRenderTarget(acc); R.setClearColor(0, 1); R.clear(); sumM.uniforms.k.value = 1 / N;
   for (let i = 0; i < N; i++) {
     const s = t + dt * .5 * ((i + .5) / N - .5), a = i * 2.39996, q = Math.sqrt((i + .5) / N), c = film.cam(s); film.set(s, cos(a) * q, sin(a) * q);
     camera.fov = 2 * Math.atan(18 / c.lens) * 180 / pi; camera.updateProjectionMatrix();
-    place(camera, [c.p, c.g, c.roll || 0], q * c.ap * cos(a), q * c.ap * sin(a), c.focus); camera.setViewOffset(W, H, (i * .618 % 1) - .5, (i * .382 % 1) - .5, W, H); film.hud?.(camera, s);
+    place(camera, [c.p, c.g, c.roll || 0], q * c.ap * cos(a), q * c.ap * sin(a), c.focus); camera.setViewOffset(W, H, (i * .618 % 1) - .5, (i * .382 % 1) - .5 + (c.shift || 0) * H, W, H); film.hud?.(camera, s);
     R.setRenderTarget(tmp); R.setClearColor(0, 1); R.clear(); R.render(film.scene, camera); sumM.uniforms.a.value = tmp.texture; full(sumM, acc);
   }
   const bl = (s, d, x, y, c) => { blurM.uniforms.a.value = s.texture; blurM.uniforms.d.value.set(x, y); blurM.uniforms.c.value = c; full(blurM, d); };
   bl(acc, b1, 1.3 / (W >> 2), 0, 1); bl(b1, b2, 0, 1.3 / (H >> 2), 0); bl(b2, b1, 3 / (W >> 2), 0, 0); bl(b1, b2, 0, 3 / (H >> 2), 0);
   const tl = film.tilt || 0; if (tl) { bl(acc, t1, .42 / (W >> 1), 0, 0); bl(t1, t2, 0, .42 / (H >> 1), 0); } outM.uniforms.e.value = t2.texture; outM.uniforms.tilt.value = tl; if (film.keep) outM.uniforms.keep.value.set(...film.keep);
   outM.uniforms.a.value = acc.texture; outM.uniforms.b.value = b2.texture; outM.uniforms.k.value = film.bloom; outM.uniforms.fade.value = film.fade(t); full(outM, null);
-  return R.domElement.toDataURL('image/jpeg', .95);
+  return raw ? R.domElement : R.domElement.toDataURL('image/jpeg', .95);
 };
 // extruded text from glyphs.json: standing up, facing -Y, centred, `h` em high
 const text = (glyphs, str, h, depth, face, side, bevel = .018) => {

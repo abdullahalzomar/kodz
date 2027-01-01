@@ -1,15 +1,14 @@
 # استوديو KODZ
 
-بيئة مونتاج وموشن جرافيك تشتغل بالأوامر. الموشن بـ HTML وGSAP عن طريق HyperFrames، والمونتاج بـ ffmpeg، والثري دي بـ Blender.
+بيئة مونتاج وموشن جرافيك تشتغل بالأوامر. الموشن بـ HTML وGSAP عن طريق HyperFrames، والمونتاج بـ ffmpeg، والثري دي بـ three.js.
 
 ## التجهيز
 
 ```bash
-./setup.sh         # المونتاج والموشن
-./setup.sh --3d    # ومعها Blender، تحميل حوالي 430MB
+./setup.sh
 ```
 
-يحتاج Node 22.19 أو أحدث، وffmpeg، وChrome. Blender يحتاج Python 3.13.
+يحتاج Node 22.19 أو أحدث، وffmpeg، وChrome، وPlaywright.
 
 ## الموظفين
 
@@ -20,7 +19,7 @@
 ```bash
 npm run collect -- portfolio            # يجمع مراجع وصور حسب research/queries.json
 npm run deck -- portfolio options.json  # يحوّل الملف إلى PDF بمقاس الجوال، وأضف --png للصور
-python3 projects/portfolio/art/draw.py  # يعيد رسم صور البراندات، وبجانبه render.py (Blender) وchrome.py
+python3 projects/portfolio/art/draw.py  # يعيد رسم صور البراندات
 npm run board -- naqisna --film goal    # ستوري بورد: PDF وPNG ومسودة MP4 بالتوقيت
 ```
 
@@ -47,7 +46,15 @@ npm run render -- ad --quality delivery
 npm run render -- ad --format mov  # خلفية شفافة ProRes 4444
 ```
 
-الفيلم في `projects/ad/index.html`، والألوان في أوله. حرّك العربي بالكلمة وليس بالحرف، حتى لا تنفصل الحروف.
+الأفلام المرسومة بالكود والثري دي، كل فيلم ملف واحد في `projects/<اسم>/films/` (التفاصيل في `engine/README.md`):
+
+```bash
+node engine/film.mjs portfolio zebag at 0,3,6   # ورقة لقطات
+node engine/film.mjs portfolio zebag look       # الحركة بسرعة
+node engine/film.mjs portfolio zebag draft      # مسودة بصوتها، ثم final للنهائي
+```
+
+أفلام HyperFrames في `projects/ad/index.html`، والألوان في أوله. حرّك العربي بالكلمة وليس بالحرف، حتى لا تنفصل الحروف.
 
 ## المونتاج
 

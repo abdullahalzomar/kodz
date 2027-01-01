@@ -28,3 +28,6 @@ projects/*/clients*
 projects/client-*/
 # سكربتات معرض الأعمال تنرسل ملفات، ولا تنرفع قبل ما تنزل الأفلام
 projects/portfolio/scripts-*
+projects/*/films/
+projects/portfolio/boards/
+projects/portfolio/*.mp4
