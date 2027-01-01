@@ -31,3 +31,4 @@ projects/portfolio/scripts-*
 projects/*/films/
 projects/portfolio/boards/
 projects/portfolio/*.mp4
+projects/portfolio/*.png
