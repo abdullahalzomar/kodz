@@ -50,8 +50,8 @@ const init = (w, h) => {
   qs = new THREE.Scene(); qc = new THREE.Camera(); quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; qs.add(quad); const sm = (f, uniforms, o = {}) => new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: 'varying vec2 u;' + f, uniforms, depthTest: false, depthWrite: false, ...o });
   sumM = sm('uniform sampler2D a;uniform float k;void main(){gl_FragColor=vec4(min(texture2D(a,u).rgb,vec3(14.))*k,1.);}', { a: { value: null }, k: { value: 1 } }, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, transparent: true });
   blurM = sm('uniform sampler2D a;uniform vec2 d;uniform float c;void main(){vec3 s=vec3(0.);float w=0.;for(int i=-14;i<=14;i++){float g=exp(-float(i*i)/70.);vec3 q=texture2D(a,u+d*float(i)).rgb;s+=(c>0.?max(q-vec3(.8),0.):q)*g;w+=g;}gl_FragColor=vec4(s/w,1.);}', { a: { value: null }, d: { value: new THREE.Vector2() }, c: { value: 0 } });
-  outM = sm(`uniform sampler2D a,b,e;uniform float k,fade,tilt;uniform vec4 keep;vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
-  void main(){vec3 c=texture2D(a,u).rgb;if(tilt>0.)c=mix(c,texture2D(e,u).rgb,tilt*smoothstep(.16,.46,abs(u.y-.52))*max(smoothstep(-.002,.002,abs(u.x-keep.x)-keep.z),smoothstep(-.0012,.0012,abs(u.y-keep.y)-keep.w)));vec3 l=c+texture2D(b,u).rgb*k;vec3 t=pow(aces(l*.92),vec3(1./2.2));vec2 p=u-.5;t*=1.-.5*dot(p,p);t=mix(vec3(0.),t,fade);t+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9,78.2)))*43758.5)-.5)/255.;gl_FragColor=vec4(t,1.);}`, { a: { value: null }, b: { value: null }, k: { value: .4 }, fade: { value: 1 }, e: { value: null }, tilt: { value: 0 }, keep: { value: new THREE.Vector4() } });
+  outM = sm(`uniform sampler2D a,b,e;uniform float k,fade,tilt,vg;uniform vec4 keep;vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+  void main(){vec3 c=texture2D(a,u).rgb;if(tilt>0.)c=mix(c,texture2D(e,u).rgb,tilt*smoothstep(.16,.46,abs(u.y-.52))*max(smoothstep(-.002,.002,abs(u.x-keep.x)-keep.z),smoothstep(-.0012,.0012,abs(u.y-keep.y)-keep.w)));vec3 l=c+texture2D(b,u).rgb*k;vec3 t=pow(aces(l*.92),vec3(1./2.2));vec2 p=u-.5;t*=1.-vg*dot(p,p);t=mix(vec3(0.),t,fade);t+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9,78.2)))*43758.5)-.5)/255.;gl_FragColor=vec4(t,1.);}`, { a: { value: null }, b: { value: null }, k: { value: .4 }, vg: { value: .5 }, fade: { value: 1 }, e: { value: null }, tilt: { value: 0 }, keep: { value: new THREE.Vector4() } });
   camera = new THREE.PerspectiveCamera(50, W / H, .01, 400);
 };
 const place = (c, [p, t, roll], ox, oy, focus) => { c.up.set(0, 0, 1); c.position.copy(p); c.lookAt(t); c.rotateZ(roll); if (ox || oy) { const d = c.getWorldDirection(V(0, 0, 0)), F = c.position.clone().addScaledVector(d, focus), q = c.quaternion.clone(), x = V(1, 0, 0).applyQuaternion(q), y = V(0, 1, 0).applyQuaternion(q); c.position.addScaledVector(x, ox).addScaledVector(y, oy); c.up.copy(y); c.lookAt(F); } c.updateMatrixWorld(); };
@@ -59,7 +59,7 @@ const place = (c, [p, t, roll], ox, oy, focus) => { c.up.set(0, 0, 1); c.positio
 const frame = (film, t, dt, N, raw) => {
   R.setRenderTarget(acc); R.setClearColor(0, 1); R.clear(); sumM.uniforms.k.value = 1 / N;
   for (let i = 0; i < N; i++) {
-    const s = t + dt * .5 * ((i + .5) / N - .5), a = i * 2.39996, q = Math.sqrt((i + .5) / N), c = film.cam(s); film.set(s, cos(a) * q, sin(a) * q);
+    const s = t + dt * (film.shutter ?? .5) * ((i + .5) / N - .5), a = i * 2.39996, q = Math.sqrt((i + .5) / N), c = film.cam(s); film.set(s, cos(a) * q, sin(a) * q);
     camera.fov = 2 * Math.atan(18 / c.lens) * 180 / pi; camera.updateProjectionMatrix();
     place(camera, [c.p, c.g, c.roll || 0], q * c.ap * cos(a), q * c.ap * sin(a), c.focus); camera.setViewOffset(W, H, (i * .618 % 1) - .5 + (c.shiftX || 0) * W, (i * .382 % 1) - .5 + (c.shift || 0) * H, W, H); film.hud?.(camera, s);
     R.setRenderTarget(tmp); R.setClearColor(0, 1); R.clear(); R.render(film.scene, camera); sumM.uniforms.a.value = tmp.texture; full(sumM, acc);
@@ -67,7 +67,7 @@ const frame = (film, t, dt, N, raw) => {
   const bl = (s, d, x, y, c) => { blurM.uniforms.a.value = s.texture; blurM.uniforms.d.value.set(x, y); blurM.uniforms.c.value = c; full(blurM, d); };
   bl(acc, b1, 1.3 / (W >> 2), 0, 1); bl(b1, b2, 0, 1.3 / (H >> 2), 0); bl(b2, b1, 3 / (W >> 2), 0, 0); bl(b1, b2, 0, 3 / (H >> 2), 0);
   const tl = film.tilt || 0; if (tl) { bl(acc, t1, .42 / (W >> 1), 0, 0); bl(t1, t2, 0, .42 / (H >> 1), 0); } outM.uniforms.e.value = t2.texture; outM.uniforms.tilt.value = tl; if (film.keep) outM.uniforms.keep.value.set(...film.keep);
-  outM.uniforms.a.value = acc.texture; outM.uniforms.b.value = b2.texture; outM.uniforms.k.value = film.bloom; outM.uniforms.fade.value = film.fade(t); full(outM, null);
+  outM.uniforms.a.value = acc.texture; outM.uniforms.b.value = b2.texture; outM.uniforms.k.value = film.bloom; outM.uniforms.vg.value = film.vignette ?? .5; outM.uniforms.fade.value = film.fade(t); full(outM, null);
   return raw ? R.domElement : R.domElement.toDataURL('image/jpeg', .95);
 };
 // extruded text from glyphs.json: standing up, facing -Y, centred, `h` em high
