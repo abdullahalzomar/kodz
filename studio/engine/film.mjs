@@ -28,7 +28,7 @@ async function open(file, blur = 1, ss = 1, q = { w: 1080, h: 1920, n: 10 }) {
   const each = async (list, f) => { let i = 0; await Promise.all(pages.map(async p => { while (i < list.length) { const k = i++; await f(k, Buffer.from((await p.evaluate(t => seek(t), list[k])).split(',')[1], 'base64')); } })); };
   return { ...pages[0].info, each, close: async () => { await Promise.all(Bs.map(b => b.close())); rmSync(dir, { recursive: true }); } };
 }
-export async function stills(file, times, path, q) { const F = await open(file, 1, 1, q); await F.each(times, async (k, b) => { const o = path(k); if (!o.endsWith('.png')) return writeFileSync(o, b); writeFileSync(o + '.jpg', b); await exec('ffmpeg', ['-v', 'error', '-y', '-i', o + '.jpg', '-update', '1', o]); rmSync(o + '.jpg'); }); await F.close(); return F.dur; }
+export async function stills(file, times, path, q, blur = 1) { const F = await open(file, blur, 1, q); await F.each(times, async (k, b) => { const o = path(k); if (!o.endsWith('.png')) return writeFileSync(o, b); writeFileSync(o + '.jpg', b); await exec('ffmpeg', ['-v', 'error', '-y', '-i', o + '.jpg', '-update', '1', o]); rmSync(o + '.jpg'); }); await F.close(); return F.dur; }
 export async function movie(file, out, { h = 1920, fps, blur = 1, wav, crf = 18, n = 4 } = {}) {
   const F = await open(file, blur, 1, { w: Math.round(h * 9 / 16), h, n }), r = fps || F.fps, count = Math.round(F.dur * r), dir = mkdtempSync(join(tmpdir(), 'mov-'));
   await F.each(Array.from({ length: count }, (_, i) => i / r), (k, b) => writeFileSync(join(dir, `${String(k).padStart(5, '0')}.jpg`), b)); await F.close();
